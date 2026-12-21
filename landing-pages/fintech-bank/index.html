@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaPay — Banco Digital &amp; Rendimento Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-row">
+      <a href="#topo" class="brand">Nova<span>Pay</span></a>
+      <nav class="nav">
+        <a href="#simulador">Simulador</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#abrir-conta">Abrir conta</a>
+      </nav>
+      <a href="../../index.html" class="back-btn">← Catálogo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="topo">
+      <div class="hero-copy">
+        <span class="pill">108% do CDI · Liquidez diária</span>
+        <h1>Seu dinheiro rendendo no automático, sem tarifas escondidas.</h1>
+        <p>Conta digital completa com Pix instantâneo, cartões virtuais ilimitados e cofres inteligentes para organizar metas.</p>
+        <div class="cta-row">
+          <a href="#abrir-conta" class="btn-dark">Abrir conta grátis</a>
+          <a href="#simulador" class="btn-light">Simular rendimento</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="bank-card">
+          <div class="card-head"><span>NOVAPAY</span><span>BLACK</span></div>
+          <div class="card-balance">
+            <small>Saldo rendendo hoje</small>
+            <strong>R$ 28.450,90</strong>
+          </div>
+          <div class="card-foot">
+            <span>•••• 4921</span>
+            <span class="badge-up">+108% CDI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="simulador">
+      <div class="sim-box">
+        <div class="sim-controls">
+          <h2>Simule seu rendimento</h2>
+          <p>Compare o rendimento da Conta NovaPay (108% CDI) com a Poupança tradicional.</p>
+
+          <label class="slider-label">
+            <span>Valor investido</span>
+            <strong id="val-amount">R$ 10.000</strong>
+          </label>
+          <input type="range" id="range-amount" min="500" max="100000" step="500" value="10000">
+
+          <label class="slider-label">
+            <span>Prazo</span>
+            <strong id="val-months">12 meses</strong>
+          </label>
+          <input type="range" id="range-months" min="3" max="60" step="3" value="12">
+        </div>
+
+        <div class="sim-results">
+          <div class="res-card highlight">
+            <span>Com NovaPay (108% CDI)</span>
+            <strong id="res-novapay">R$ 11.180,00</strong>
+            <small id="res-gain">+ R$ 1.180,00 de lucro estimado</small>
+          </div>
+          <div class="res-card">
+            <span>Na Poupança</span>
+            <strong id="res-poupanca">R$ 10.617,00</strong>
+            <small id="res-diff">Você ganha R$ 563,00 a mais no NovaPay</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="vantagens">
+      <div class="grid-3">
+        <article class="feat">
+          <h3>Zero Anuidade</h3>
+          <p>Cartão físico e múltiplos cartões virtuais descartáveis para compras online seguras.</p>
+        </article>
+        <article class="feat">
+          <h3>Cofres por Meta</h3>
+          <p>Separe reservas para viagem, emergência ou projetos com rendimento diário automático.</p>
+        </article>
+        <article class="feat">
+          <h3>Proteção FGC</h3>
+          <p>Garantia de até R$ 250 mil por CPF e monitoramento antifraude em tempo real.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="abrir-conta">
+      <div class="cta-banner">
+        <h2>Abra sua conta em menos de 2 minutos</h2>
+        <form id="fintech-form" class="cta-form">
+          <input type="email" id="fintech-email" required placeholder="Digite seu melhor e-mail">
+          <button type="submit" class="btn-mint">Quero meu convite</button>
+        </form>
+        <p id="fintech-msg" class="cta-msg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>NovaPay Instituição de Pagamento &copy; 2026</span>
+    <a href="../../index.html">← Voltar ao Portfólio</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

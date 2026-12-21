@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast Notification Stack — Componente UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #09090b; color: #f4f4f5; }
+    .panel { text-align: center; max-width: 480px; }
+    h1 { font-size: 1.8rem; margin-bottom: 0.45rem; }
+    p { color: #a1a1aa; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .btn { padding: 0.65rem 1.15rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #18181b; color: #fff; font-weight: 600; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ok { border-color: #22c55e; color: #86efac; }
+    .btn-info { border-color: #38bdf8; color: #7dd3fc; }
+    .btn-warn { border-color: #f59e0b; color: #fcd34d; }
+    .btn-err { border-color: #ef4444; color: #fca5a5; }
+    .back { color: #a1a1aa; font-size: 0.84rem; text-decoration: none; }
+    .toast-stack { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; width: min(340px, calc(100vw - 2.5rem)); z-index: 50; }
+    .toast { position: relative; overflow: hidden; background: #18181b; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; animation: slideIn 0.25s ease; }
+    .toast-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; animation: shrink 3.5s linear forwards; }
+    .toast.success .toast-bar { background: #22c55e; }
+    .toast.info .toast-bar { background: #38bdf8; }
+    .toast.warning .toast-bar { background: #f59e0b; }
+    .toast.error .toast-bar { background: #ef4444; }
+    .toast strong { display: block; font-size: 0.86rem; }
+    .toast span { font-size: 0.78rem; color: #a1a1aa; }
+    .toast button { background: none; border: none; color: #71717a; cursor: pointer; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes shrink { from { width: 100%; } to { width: 0%; } }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Toast Notification Stack</h1>
+    <p>Dispare notificações empilhadas com barra de progresso animada e fechamento automático.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ok" onclick="pushToast('success','Deploy concluído','Build publicado em produção.')">Sucesso</button>
+      <button type="button" class="btn btn-info" onclick="pushToast('info','Nova atualização','Versão 2.4 disponível.')">Info</button>
+      <button type="button" class="btn btn-warn" onclick="pushToast('warning','Limite próximo','85% da cota mensal usada.')">Aviso</button>
+      <button type="button" class="btn btn-err" onclick="pushToast('error','Falha na conexão','Tentando reconectar...')">Erro</button>
+    </div>
+    <a href="../../index.html" class="back">← Voltar ao Catálogo</a>
+  </main>
+
+  <div class="toast-stack" id="stack" aria-live="polite"></div>
+
+  <script>
+    const stack = document.getElementById("stack");
+    function pushToast(type, title, desc) {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.innerHTML = `<div><strong>${title}</strong><span>${desc}</span></div><button aria-label="Fechar">✕</button><div class="toast-bar"></div>`;
+      const remove = () => el.remove();
+      el.querySelector("button").addEventListener("click", remove);
+      stack.appendChild(el);
+      setTimeout(remove, 3500);
+    }
+    pushToast("success", "Sistema pronto", "Clique nos botões para testar o empilhamento.");
+  </script>
+</body>
+</html>

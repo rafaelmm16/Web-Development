@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft — Escola de Engenharia Front &amp; Back-End</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: #0c0a18; color: #f4f4f5; line-height: 1.6; }
+    .container { width: min(1040px, 100%); margin: 0 auto; padding: 0 1.5rem; }
+    header { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 1.1rem 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #c084fc; text-decoration: none; }
+    .nav a.back { color: #a1a1aa; text-decoration: none; font-size: 0.86rem; }
+    .hero { padding: 4.5rem 0 3rem; text-align: center; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero p { color: #a1a1aa; max-width: 56ch; margin: 0 auto 2rem; }
+    .track-tabs { display: inline-flex; gap: 0.4rem; padding: 0.3rem; border-radius: 12px; background: #171429; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+    .track-btn { padding: 0.55rem 1.1rem; border-radius: 8px; border: none; background: transparent; color: #a1a1aa; font-weight: 600; cursor: pointer; }
+    .track-btn.active { background: #7c3aed; color: #fff; }
+    .syllabus { max-width: 720px; margin: 0 auto 3.5rem; background: #141126; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 1.75rem; text-align: left; }
+    .syllabus h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .syllabus .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #c084fc; margin-bottom: 1.25rem; display: block; }
+    .mod-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .mod-list li { padding: 0.85rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">&lt;CodeCraft /&gt;</a>
+      <a href="../../index.html" class="back">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Aprenda engenharia de software construindo projetos reais.</h1>
+      <p>Escolha sua trilha abaixo e explore os módulos práticos com revisão de código por mentores.</p>
+      <div class="track-tabs" id="track-tabs">
+        <button type="button" class="track-btn active" data-track="frontend">Front-End</button>
+        <button type="button" class="track-btn" data-track="backend">Back-End</button>
+        <button type="button" class="track-btn" data-track="fullstack">Full-Stack</button>
+      </div>
+
+      <div class="syllabus" id="syllabus"></div>
+    </section>
+  </main>
+
+  <script>
+    const tracks = {
+      frontend: { title: "Trilha Front-End Moderno", meta: "16 semanas · 12 projetos práticos", mods: ["01. HTML Semântico, Acessibilidade & CSS Architecture", "02. JavaScript ES6+, DOM, Async & Performance", "03. React, TypeScript & Design Systems", "04. Testes E2E, Core Web Vitals & Deploy"] },
+      backend: { title: "Trilha Back-End & APIs", meta: "16 semanas · 10 projetos práticos", mods: ["01. Node.js, HTTP, REST & Autenticação JWT", "02. Bancos SQL/NoSQL, Modelagem & Cache Redis", "03. Filas, Mensageria & Observabilidade", "04. Docker, CI/CD & Arquitetura Cloud"] },
+      fullstack: { title: "Trilha Full-Stack Completa", meta: "24 semanas · 18 projetos práticos", mods: ["01. Fundamentos Web + TypeScript de ponta a ponta", "02. Aplicações Next.js + APIs escaláveis", "03. Pagamentos, Webhooks & Segurança OWASP", "04. Projeto Final em Produção com Code Review"] }
+    };
+    const box = document.getElementById("syllabus");
+    function render(key) {
+      const t = tracks[key];
+      box.innerHTML = `<h2>${t.title}</h2><span class="meta">${t.meta}</span><ul class="mod-list">${t.mods.map((m) => `<li>${m}</li>`).join("")}</ul>`;
+    }
+    document.getElementById("track-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".track-btn");
+      if (!btn) return;
+      document.querySelectorAll(".track-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.track);
+    });
+    render("frontend");
+  </script>
+</body>
+</html>

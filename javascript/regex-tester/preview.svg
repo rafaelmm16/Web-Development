@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0b0f19"/>
+  <rect x="44" y="38" width="120" height="22" rx="11" fill="#4ade80" fill-opacity="0.2"/>
+  <rect x="44" y="72" width="180" height="26" rx="6" fill="#ffffff"/>
+  <!-- Pattern bar -->
+  <rect x="44" y="120" width="712" height="52" rx="12" fill="#131826" stroke="#4ade80" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="74" y="139" width="280" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="640" y="134" width="96" height="24" rx="12" fill="#4ade80" fill-opacity="0.22"/>
+  <!-- Two panels -->
+  <rect x="44" y="196" width="344" height="214" rx="14" fill="#131826" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="412" y="196" width="344" height="214" rx="14" fill="#131826" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="66" y="226" width="260" height="12" rx="6" fill="#475569"/>
+  <rect x="66" y="254" width="290" height="12" rx="6" fill="#475569"/>
+  <rect x="66" y="282" width="210" height="12" rx="6" fill="#475569"/>
+  <!-- Highlighted matches -->
+  <rect x="434" y="226" width="120" height="14" rx="4" fill="#4ade80" fill-opacity="0.35"/>
+  <rect x="568" y="226" width="130" height="14" rx="4" fill="#4ade80" fill-opacity="0.35"/>
+  <rect x="434" y="254" width="240" height="12" rx="6" fill="#475569"/>
+  <rect x="434" y="282" width="150" height="14" rx="4" fill="#4ade80" fill-opacity="0.35"/>
+</svg>

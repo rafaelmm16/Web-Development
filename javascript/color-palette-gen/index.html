@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette Generator — JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: #09090b; color: #fff; }
+    header { padding: 0.9rem 1.5rem; background: #111114; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .brand { font-weight: 700; font-size: 1rem; }
+    .actions { display: flex; align-items: center; gap: 0.65rem; }
+    button.gen { padding: 0.5rem 1.1rem; border-radius: 999px; border: none; background: #fff; color: #09090b; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    header a { color: #a1a1aa; text-decoration: none; font-size: 0.84rem; }
+    .palette { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); min-height: 420px; }
+    .swatch { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 2rem 1rem; gap: 0.75rem; transition: background 0.25s ease; }
+    .hex-btn { padding: 0.45rem 0.9rem; border-radius: 8px; border: none; background: rgba(0,0,0,0.28); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+    .lock-btn { padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.2); color: #fff; font-size: 0.75rem; cursor: pointer; }
+    .toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: #09090b; color: #73f588; padding: 0.55rem 1.15rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .toast.show { opacity: 1; }
+    @media (max-width: 720px) { .palette { grid-template-columns: 1fr; } .swatch { padding: 1.25rem; flex-direction: row; justify-content: space-between; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">Color Palette Generator</span>
+    <div class="actions">
+      <button type="button" class="gen" id="btn-gen">Gerar Nova (Espaço)</button>
+      <a href="../../index.html">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="palette" id="palette"></main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const paletteEl = document.getElementById("palette");
+    const toast = document.getElementById("toast");
+    let colors = [
+      { hex: "#130704", locked: false },
+      { hex: "#5739FF", locked: false },
+      { hex: "#73F588", locked: false },
+      { hex: "#FF8700", locked: false },
+      { hex: "#FCF6EC", locked: false }
+    ];
+
+    function randomHex() {
+      return "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0").toUpperCase();
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function render() {
+      paletteEl.innerHTML = colors.map((c, i) => `
+        <section class="swatch" style="background:${c.hex}">
+          <button type="button" class="hex-btn" data-copy="${c.hex}">${c.hex}</button>
+          <button type="button" class="lock-btn" data-lock="${i}">${c.locked ? "🔒 Travada" : "🔓 Destravada"}</button>
+        </section>
+      `).join("");
+    }
+
+    function generate() {
+      colors = colors.map((c) => (c.locked ? c : { ...c, hex: randomHex() }));
+      render();
+    }
+
+    paletteEl.addEventListener("click", (e) => {
+      const copy = e.target.closest("[data-copy]");
+      if (copy) {
+        navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {});
+        showToast(`Cor ${copy.dataset.copy} copiada!`);
+        return;
+      }
+      const lock = e.target.closest("[data-lock]");
+      if (lock) {
+        const idx = Number(lock.dataset.lock);
+        colors[idx].locked = !colors[idx].locked;
+        render();
+      }
+    });
+
+    document.getElementById("btn-gen").addEventListener("click", generate);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement.tagName !== "BUTTON") {
+        e.preventDefault();
+        generate();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth 05 — Magic Link &amp; OTP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-card">
+    <div class="top-row">
+      <span class="badge">Passwordless Auth</span>
+      <a href="../../index.html" class="back-link">← Catálogo</a>
+    </div>
+
+    <!-- Step 1: Email -->
+    <section id="step-email">
+      <h1>Entrar sem senha</h1>
+      <p class="desc">Informe seu e-mail para receber um código de verificação de 6 dígitos.</p>
+      <form id="email-form">
+        <label for="user-email">E-mail</label>
+        <input type="email" id="user-email" placeholder="voce@exemplo.com" required autocomplete="email">
+        <button type="submit" class="btn-primary">Enviar código OTP</button>
+      </form>
+    </section>
+
+    <!-- Step 2: 6-digit OTP -->
+    <section id="step-otp" hidden>
+      <h1>Digite o código</h1>
+      <p class="desc">Enviamos um código para <strong id="sent-to-email"></strong>. <span class="demo-hint">(Código demo: <code id="demo-code">482910</code>)</span></p>
+
+      <div class="otp-inputs" id="otp-inputs" role="group" aria-label="Código de 6 dígitos">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+        <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+      </div>
+
+      <button type="button" id="btn-verify" class="btn-primary">Verificar código</button>
+      <p class="feedback" id="otp-feedback" role="status" aria-live="polite"></p>
+
+      <div class="otp-footer">
+        <button type="button" id="btn-change-email" class="link-btn">← Trocar e-mail</button>
+        <button type="button" id="btn-resend" class="link-btn" disabled>Reenviar em <span id="timer">30</span>s</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

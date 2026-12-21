@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo — Kanban Board Interativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>Fluxo Kanban</h1>
+    </div>
+    <div class="topbar-actions">
+      <input type="search" id="board-search" placeholder="Filtrar tarefas..." aria-label="Filtrar tarefas">
+      <button type="button" id="btn-reset-board" class="btn-ghost">Resetar demo</button>
+      <a href="../../index.html" class="btn-ghost">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="board-wrap">
+    <form class="add-task-bar" id="add-task-form">
+      <input type="text" id="task-title" placeholder="Adicionar nova tarefa..." required maxlength="80">
+      <select id="task-priority" aria-label="Prioridade">
+        <option value="alta">Alta</option>
+        <option value="media" selected>Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <select id="task-column" aria-label="Coluna inicial">
+        <option value="todo">A Fazer</option>
+        <option value="doing">Em Progresso</option>
+        <option value="done">Concluído</option>
+      </select>
+      <button type="submit" class="btn-primary">+ Adicionar</button>
+    </form>
+
+    <section class="columns" id="kanban-columns">
+      <div class="column" data-col="todo">
+        <div class="col-header">
+          <span class="col-dot dot-todo"></span>
+          <h2>A Fazer</h2>
+          <span class="col-count" id="count-todo">0</span>
+        </div>
+        <div class="task-list" id="list-todo" data-col="todo"></div>
+      </div>
+
+      <div class="column" data-col="doing">
+        <div class="col-header">
+          <span class="col-dot dot-doing"></span>
+          <h2>Em Progresso</h2>
+          <span class="col-count" id="count-doing">0</span>
+        </div>
+        <div class="task-list" id="list-doing" data-col="doing"></div>
+      </div>
+
+      <div class="column" data-col="done">
+        <div class="col-header">
+          <span class="col-dot dot-done"></span>
+          <h2>Concluído</h2>
+          <span class="col-count" id="count-done">0</span>
+        </div>
+        <div class="task-list" id="list-done" data-col="done"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizonte — Viagens Curadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .container { width: min(1100px, 100%); margin: 0 auto; padding: 0 1.5rem; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 1rem 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; font-size: 1.2rem; color: #0284c7; text-decoration: none; }
+    .nav a.back { font-size: 0.86rem; color: #475569; text-decoration: none; font-weight: 600; }
+    .hero { padding: 4rem 0 2.5rem; text-align: center; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.1; margin-bottom: 0.85rem; }
+    .hero p { color: #64748b; max-width: 54ch; margin: 0 auto 1.75rem; }
+    .tabs { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .tab { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    .dest-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .dest-card img { width: 100%; height: 180px; object-fit: cover; }
+    .dest-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+    .region { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0284c7; font-weight: 700; }
+    .dest-body p { font-size: 0.86rem; color: #64748b; flex: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #f1f5f9; }
+    .btn-book { padding: 0.45rem 0.9rem; border-radius: 8px; border: none; background: #0f172a; color: #fff; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .toast { text-align: center; min-height: 1.5em; color: #0284c7; font-weight: 700; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Horizonte ✈</a>
+      <a href="../../index.html" class="back">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Roteiros sob medida para quem ama descobrir o mundo.</h1>
+      <p>Filtre destinos por continente e reserve experiências com hospedagem boutique e suporte 24h.</p>
+      <div class="tabs" id="region-tabs">
+        <button type="button" class="tab active" data-r="all">Todos</button>
+        <button type="button" class="tab" data-r="europa">Europa</button>
+        <button type="button" class="tab" data-r="asia">Ásia</button>
+        <button type="button" class="tab" data-r="america">América</button>
+      </div>
+    </section>
+
+    <div class="toast" id="trip-toast" role="status"></div>
+    <section class="dest-grid" id="dest-grid"></section>
+  </main>
+
+  <script>
+    const trips = [
+      { title: "Lisboa & Sintra", region: "europa", days: "7 dias", price: "R$ 6.890", img: "https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=600&q=80", desc: "Gastronomia, miradouros históricos e passeio pela costa atlântica." },
+      { title: "Kyoto & Tóquio", region: "asia", days: "10 dias", price: "R$ 11.450", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80", desc: "Tradição milenar em templos zen e a energia futurista de Shibuya." },
+      { title: "Patagônia Chilena", region: "america", days: "6 dias", price: "R$ 5.790", img: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=600&q=80", desc: "Trilhas em Torres del Paine, lagos glaciais e refúgios na montanha." }
+    ];
+    const grid = document.getElementById("dest-grid");
+    const toast = document.getElementById("trip-toast");
+
+    function render(r = "all") {
+      const list = r === "all" ? trips : trips.filter((t) => t.region === r);
+      grid.innerHTML = list.map((t) => `
+        <article class="dest-card">
+          <img src="${t.img}" alt="${t.title}" loading="lazy">
+          <div class="dest-body">
+            <span class="region">${t.region} · ${t.days}</span>
+            <h3>${t.title}</h3>
+            <p>${t.desc}</p>
+            <div class="price-row">
+              <strong>${t.price}</strong>
+              <button type="button" class="btn-book" data-trip="${t.title}">Solicitar roteiro</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("region-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.r);
+    });
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-book");
+      if (btn) toast.textContent = `Roteiro detalhado para ${btn.dataset.trip} selecionado!`;
+    });
+    render();
+  </script>
+</body>
+</html>

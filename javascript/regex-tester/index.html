@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegEx Lab — Testador de Expressões Regulares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <span class="badge">Vanilla JS · RegExp Engine</span>
+        <h1>RegEx Lab</h1>
+      </div>
+      <a href="../../index.html" class="back-link">← Voltar ao Catálogo</a>
+    </header>
+
+    <section class="presets" id="presets">
+      <button type="button" class="preset-btn active" data-pattern="[\w.-]+@[\w.-]+\.\w+" data-flags="gi">E-mails</button>
+      <button type="button" class="preset-btn" data-pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" data-flags="g">CPF</button>
+      <button type="button" class="preset-btn" data-pattern="#[0-9a-fA-F]{6}\b" data-flags="g">Cor Hex</button>
+      <button type="button" class="preset-btn" data-pattern="https?:\/\/[^\s]+" data-flags="gi">URLs</button>
+      <button type="button" class="preset-btn" data-pattern="\b\d{5}-\d{3}\b" data-flags="g">CEP</button>
+    </section>
+
+    <section class="pattern-bar">
+      <span class="slash">/</span>
+      <input type="text" id="regex-pattern" value="[\w.-]+@[\w.-]+\.\w+" aria-label="Padrão RegEx">
+      <span class="slash">/</span>
+      <input type="text" id="regex-flags" value="gi" class="flags-input" maxlength="5" aria-label="Flags">
+      <span class="match-count" id="match-count">0 matches</span>
+    </section>
+    <p class="error-line" id="regex-error" role="alert"></p>
+
+    <section class="editor-grid">
+      <div class="panel">
+        <label for="test-text">Texto de teste</label>
+        <textarea id="test-text" rows="8">Contato: rafael@dev.com.br ou suporte@novapay.io
+Site: https://rafaelmm16.github.io/Web-Development/
+CPF demo: 123.456.789-00 | CEP: 01310-100
+Cores da paleta: #73F588, #5739FF e #FF8700.</textarea>
+      </div>
+
+      <div class="panel">
+        <label>Resultado com destaque</label>
+        <div class="highlight-box" id="highlight-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morada — Imóveis &amp; Arquitetura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: #f5f5f4; color: #1c1917; line-height: 1.6; }
+    .container { width: min(1100px, 100%); margin: 0 auto; padding: 0 1.5rem; }
+    header { background: #fff; border-bottom: 1px solid #e7e5e4; padding: 1.1rem 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #1c1917; text-decoration: none; }
+    .nav a.back { color: #57534e; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+    .hero { padding: 4rem 0 2.5rem; }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.1; max-width: 18ch; margin-bottom: 0.85rem; }
+    .hero p { color: #57534e; max-width: 52ch; margin-bottom: 1.75rem; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .f-btn { padding: 0.48rem 1rem; border-radius: 8px; border: 1px solid #d6d3d1; background: #fff; font-weight: 600; cursor: pointer; }
+    .f-btn.active { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    .prop-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; overflow: hidden; }
+    .prop-card img { width: 100%; height: 190px; object-fit: cover; }
+    .prop-body { padding: 1.25rem; }
+    .prop-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #b45309; font-weight: 700; }
+    .prop-body h3 { margin: 0.3rem 0; font-size: 1.12rem; }
+    .prop-meta { font-size: 0.84rem; color: #78716c; margin-bottom: 0.85rem; }
+    .prop-price { font-size: 1.2rem; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">MORADA.</a>
+      <a href="../../index.html" class="back">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Arquitetura autoral nos melhores endereços.</h1>
+      <p>Curadoria de apartamentos, casas e coberturas com design contemporâneo e luz natural.</p>
+      <div class="filters" id="prop-filters">
+        <button type="button" class="f-btn active" data-t="all">Todos</button>
+        <button type="button" class="f-btn" data-t="apartamento">Apartamentos</button>
+        <button type="button" class="f-btn" data-t="casa">Casas</button>
+        <button type="button" class="f-btn" data-t="cobertura">Coberturas</button>
+      </div>
+    </section>
+
+    <section class="grid" id="prop-grid"></section>
+  </main>
+
+  <script>
+    const props = [
+      { title: "Loft Jardins", type: "apartamento", meta: "142 m² · 2 suítes · 2 vagas", price: "R$ 2.150.000", img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" },
+      { title: "Casa Vila Nova", type: "casa", meta: "320 m² · 4 suítes · Jardim privativo", price: "R$ 4.800.000", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" },
+      { title: "Cobertura Pinheiros", type: "cobertura", meta: "260 m² · Terraço panorâmico", price: "R$ 3.690.000", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" }
+    ];
+    const grid = document.getElementById("prop-grid");
+    function render(t = "all") {
+      const list = t === "all" ? props : props.filter((p) => p.type === t);
+      grid.innerHTML = list.map((p) => `
+        <article class="prop-card">
+          <img src="${p.img}" alt="${p.title}" loading="lazy">
+          <div class="prop-body">
+            <span class="prop-tag">${p.type}</span>
+            <h3>${p.title}</h3>
+            <p class="prop-meta">${p.meta}</p>
+            <div class="prop-price">${p.price}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("prop-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".f-btn");
+      if (!btn) return;
+      document.querySelectorAll(".f-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.t);
+    });
+    render();
+  </script>
+</body>
+</html>

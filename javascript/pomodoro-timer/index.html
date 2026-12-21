@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Focus Timer — JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #0b0d14; color: #f4f4f5; }
+    .card { width: min(440px, 100%); background: #131622; border: 1px solid rgba(255,255,255,0.09); border-radius: 24px; padding: 2rem; text-align: center; }
+    .modes { display: flex; gap: 0.4rem; padding: 4px; border-radius: 12px; background: #0b0d14; margin-bottom: 1.75rem; }
+    .mode-btn { flex: 1; padding: 0.5rem; border: none; border-radius: 8px; background: transparent; color: #a1a1aa; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: #ef4444; color: #fff; }
+    .ring-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto 1.5rem; display: grid; place-items: center; }
+    svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .time { font-family: 'JetBrains Mono', monospace; font-size: 3rem; font-weight: 700; }
+    .controls { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .btn { padding: 0.72rem 1.5rem; border-radius: 12px; border: none; background: #ef4444; color: #fff; font-weight: 700; cursor: pointer; }
+    .btn.sec { background: #1e2436; color: #d4d4d8; }
+    .meta { font-size: 0.82rem; color: #94a3b8; }
+    .back { display: inline-block; margin-top: 1rem; font-size: 0.82rem; color: #94a3b8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="modes" id="modes">
+      <button type="button" class="mode-btn active" data-mins="25">Foco 25m</button>
+      <button type="button" class="mode-btn" data-mins="5">Curta 5m</button>
+      <button type="button" class="mode-btn" data-mins="15">Longa 15m</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg width="220" height="220">
+        <circle cx="110" cy="110" r="98" stroke="#1e2436" stroke-width="10" fill="none"/>
+        <circle id="ring" cx="110" cy="110" r="98" stroke="#ef4444" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"/>
+      </svg>
+      <div class="time" id="time">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="btn-toggle">Iniciar</button>
+      <button type="button" class="btn sec" id="btn-reset">Resetar</button>
+    </div>
+
+    <p class="meta">Sessões concluídas: <strong id="sessions">0</strong></p>
+    <a href="../../index.html" class="back">← Voltar ao Catálogo</a>
+  </main>
+
+  <script>
+    const CIRC = 2 * Math.PI * 98;
+    const ring = document.getElementById("ring");
+    const timeEl = document.getElementById("time");
+    const btnToggle = document.getElementById("btn-toggle");
+    const sessionsEl = document.getElementById("sessions");
+
+    let totalSecs = 25 * 60, remaining = totalSecs, timer = null, sessions = 0;
+
+    function render() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      timeEl.textContent = `${m}:${s}`;
+      ring.style.strokeDashoffset = CIRC * (1 - remaining / totalSecs);
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      btnToggle.textContent = "Iniciar";
+    }
+
+    btnToggle.addEventListener("click", () => {
+      if (timer) { stop(); return; }
+      btnToggle.textContent = "Pausar";
+      timer = setInterval(() => {
+        if (remaining > 0) { remaining--; render(); }
+        else { stop(); sessions++; sessionsEl.textContent = sessions; remaining = totalSecs; render(); }
+      }, 1000);
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => { stop(); remaining = totalSecs; render(); });
+
+    document.getElementById("modes").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-btn");
+      if (!btn) return;
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      stop();
+      totalSecs = Number(btn.dataset.mins) * 60;
+      remaining = totalSecs;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

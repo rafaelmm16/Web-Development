@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origem — Cafés Especiais &amp; Torrefação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #faf5ef; color: #231815; line-height: 1.6; }
+    .container { width: min(1080px, 100%); margin: 0 auto; padding: 0 1.5rem; }
+    header { border-bottom: 1px solid #e7ddd2; padding: 1.1rem 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: #231815; text-decoration: none; }
+    .nav a.back { color: #7c5644; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .hero { padding: 4.5rem 0 3.5rem; text-align: center; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; color: #9a5b32; font-weight: 700; margin-bottom: 0.75rem; display: block; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero p { max-width: 52ch; margin: 0 auto 1.75rem; color: #64534a; }
+    .filters { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+    .f-btn { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid #d6c5b5; background: #fff; color: #4e3b31; font-weight: 600; cursor: pointer; }
+    .f-btn.active { background: #231815; color: #faf5ef; border-color: #231815; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; }
+    .coffee-card { background: #fff; border: 1px solid #eadfd4; border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .coffee-card .origin { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9a5b32; font-weight: 700; }
+    .coffee-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .coffee-card p { font-size: 0.88rem; color: #64534a; flex: 1; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.8rem; border-top: 1px solid #f0e6dc; }
+    .buy-btn { padding: 0.45rem 0.9rem; border-radius: 8px; border: none; background: #231815; color: #fff; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .bag-bar { position: fixed; bottom: 1.25rem; right: 1.25rem; background: #231815; color: #faf5ef; padding: 0.75rem 1.25rem; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 12px 30px rgba(35,24,21,0.28); }
+    footer { border-top: 1px solid #e7ddd2; padding: 2rem 0; display: flex; justify-content: space-between; font-size: 0.84rem; color: #7c695e; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Origem.</a>
+      <a href="../../index.html" class="back">← Catálogo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Micro-lotes Brasileiros · Torra Semanal</span>
+      <h1>Cafés especiais colhidos acima de 1.200m.</h1>
+      <p>Selecione o perfil sensorial ideal para seu método favorito — coado, prensa francesa ou espresso.</p>
+      <div class="filters" id="notes-filter">
+        <button type="button" class="f-btn active" data-note="all">Todos os Lotes</button>
+        <button type="button" class="f-btn" data-note="chocolate">Chocolate &amp; Caramelo</button>
+        <button type="button" class="f-btn" data-note="frutado">Frutado</button>
+        <button type="button" class="f-btn" data-note="floral">Floral</button>
+      </div>
+    </section>
+
+    <section class="grid" id="coffee-grid"></section>
+  </main>
+
+  <div class="bag-bar" id="bag-bar">Sacola: 0 pacotes · R$ 0,00</div>
+
+  <footer class="container">
+    <span>Origem Torrefação Artesanal &copy; 2026</span>
+    <span>Mantiqueira &amp; Caparaó</span>
+  </footer>
+
+  <script>
+    const lots = [
+      { name: "Serra da Mantiqueira", origin: "MG · 1.350m", note: "chocolate", desc: "Notas de chocolate meio amargo, avelã tostada e finalização cremosa.", price: 54 },
+      { name: "Caparaó Bourbon", origin: "ES · 1.280m", note: "frutado", desc: "Acidez cítrica equilibrada com notas de tangerina e mel silvestre.", price: 62 },
+      { name: "Chapada Diamantina", origin: "BA · 1.300m", note: "floral", desc: "Aroma de jasmim, pêssego maduro e doçura prolongada.", price: 59 },
+      { name: "Mogiana Reserva", origin: "SP · 1.220m", note: "chocolate", desc: "Corpo denso com caramelo salgado, perfeito para espresso.", price: 49 }
+    ];
+
+    let bagCount = 0, bagTotal = 0;
+    const grid = document.getElementById("coffee-grid");
+    const bagBar = document.getElementById("bag-bar");
+
+    function render(note = "all") {
+      const list = note === "all" ? lots : lots.filter((l) => l.note === note);
+      grid.innerHTML = list.map((l) => `
+        <article class="coffee-card">
+          <span class="origin">${l.origin}</span>
+          <h3>${l.name}</h3>
+          <p>${l.desc}</p>
+          <div class="card-foot">
+            <strong>R$ ${l.price},00</strong>
+            <button type="button" class="buy-btn" data-price="${l.price}">+ Adicionar</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".buy-btn");
+      if (!btn) return;
+      bagCount++;
+      bagTotal += Number(btn.dataset.price);
+      bagBar.textContent = `Sacola: ${bagCount} ${bagCount === 1 ? "pacote" : "pacotes"} · R$ ${bagTotal},00`;
+    });
+
+    document.getElementById("notes-filter").addEventListener("click", (e) => {
+      const btn = e.target.closest(".f-btn");
+      if (!btn) return;
+      document.querySelectorAll(".f-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.note);
+    });
+
+    render();
+  </script>
+</body>
+</html>

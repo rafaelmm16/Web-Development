@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth 09 — Enterprise SSO &amp; OAuth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #fafafa; color: #09090b; }
+    .card { width: min(420px, 100%); background: #fff; border: 1px solid #e4e4e7; border-radius: 20px; padding: 2.25rem; box-shadow: 0 18px 42px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 0.35rem; text-align: center; }
+    p.sub { color: #71717a; font-size: 0.88rem; text-align: center; margin-bottom: 1.5rem; }
+    .sso-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-bottom: 1.25rem; }
+    .sso-btn { height: 42px; border-radius: 10px; border: 1px solid #d4d4d8; background: #fff; font-weight: 600; font-size: 0.86rem; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .sso-btn:hover { border-color: #09090b; background: #f4f4f5; }
+    .divider { display: flex; align-items: center; gap: 0.75rem; color: #a1a1aa; font-size: 0.76rem; margin: 1.15rem 0; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e4e4e7; }
+    input { width: 100%; height: 42px; padding: 0 0.9rem; border-radius: 10px; border: 1px solid #d4d4d8; margin-bottom: 0.85rem; outline: none; }
+    input:focus { border-color: #09090b; }
+    .btn-dark { width: 100%; height: 42px; border-radius: 10px; border: none; background: #09090b; color: #fff; font-weight: 600; cursor: pointer; }
+    .msg { margin-top: 0.9rem; min-height: 1.3em; font-size: 0.84rem; color: #059669; text-align: center; font-weight: 600; }
+    .back { display: block; text-align: center; margin-top: 1rem; font-size: 0.82rem; color: #71717a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Acessar Workspace</h1>
+    <p class="sub">Escolha seu provedor corporativo ou informe seu domínio SAML.</p>
+
+    <div class="sso-grid" id="sso-providers">
+      <button type="button" class="sso-btn" data-p="Google">Google</button>
+      <button type="button" class="sso-btn" data-p="GitHub">GitHub</button>
+      <button type="button" class="sso-btn" data-p="Microsoft">Microsoft</button>
+      <button type="button" class="sso-btn" data-p="Apple">Apple ID</button>
+    </div>
+
+    <div class="divider">ou via SAML SSO</div>
+
+    <form id="saml-form">
+      <input type="email" id="corp-email" placeholder="nome@empresa.com" required>
+      <button type="submit" class="btn-dark">Continuar com SAML SSO</button>
+    </form>
+
+    <p class="msg" id="sso-msg" role="status"></p>
+    <a href="../../index.html" class="back">← Voltar ao Catálogo</a>
+  </main>
+
+  <script>
+    const msg = document.getElementById("sso-msg");
+    document.getElementById("sso-providers").addEventListener("click", (e) => {
+      const btn = e.target.closest(".sso-btn");
+      if (btn) msg.textContent = `✓ Autenticado via OAuth (${btn.dataset.p})!`;
+    });
+    document.getElementById("saml-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const domain = document.getElementById("corp-email").value.split("@")[1] || "empresa.com";
+      msg.textContent = `✓ Redirecionando para o IdP corporativo de @${domain}...`;
+    });
+  </script>
+</body>
+</html>

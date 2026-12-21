@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseFit — Academia &amp; Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0b; color: #f4f4f5; line-height: 1.6; }
+    .container { width: min(1100px, 100%); margin: 0 auto; padding: 0 1.5rem; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(10,10,11,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav { height: 68px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: #fff; }
+    .brand span { color: #a3e635; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .hero { padding: 5rem 0 3.5rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .tag { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(163,230,53,0.14); color: #a3e635; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .hero p { color: #a1a1aa; margin-bottom: 1.75rem; max-width: 50ch; }
+    .btn { display: inline-flex; padding: 0.82rem 1.45rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; }
+    .btn-lime { background: #a3e635; color: #09090b; }
+    .btn-lime:hover { background: #bef264; }
+    .imc-card { background: #141417; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 1.75rem; }
+    .imc-card h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+    .field { margin-bottom: 0.9rem; }
+    .field label { display: block; font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.35rem; }
+    .field input { width: 100%; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid #27272a; background: #0a0a0b; color: #fff; font-size: 0.95rem; }
+    .imc-out { margin-top: 1rem; padding: 0.9rem; border-radius: 12px; background: rgba(163,230,53,0.1); border: 1px solid rgba(163,230,53,0.28); text-align: center; }
+    .imc-out strong { display: block; font-size: 1.6rem; color: #a3e635; }
+    .section { padding: 3.5rem 0; }
+    .section h2 { font-size: 1.8rem; margin-bottom: 1.25rem; }
+    .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .chip { padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid #27272a; background: #141417; color: #a1a1aa; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .chip.active { background: #a3e635; color: #09090b; border-color: #a3e635; }
+    .classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .class-card { background: #141417; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.35rem; }
+    .class-card span { font-size: 0.75rem; color: #a3e635; font-weight: 700; text-transform: uppercase; }
+    .class-card h3 { margin: 0.35rem 0; font-size: 1.05rem; }
+    .class-card p { font-size: 0.85rem; color: #a1a1aa; }
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 2rem 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: #71717a; }
+    footer a { color: #a3e635; text-decoration: none; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#topo" class="brand">PULSE<span>FIT</span></a>
+      <div class="nav-links">
+        <a href="#aulas">Grade de Aulas</a>
+        <a href="#imc">Calculadora IMC</a>
+        <a href="../../index.html">← Catálogo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="topo">
+      <div>
+        <span class="tag">Treino de Alta Performance</span>
+        <h1>Força, mobilidade e constância em um só lugar.</h1>
+        <p>Equipamentos de última geração, acompanhamento individual e aulas coletivas desenhadas para resultados reais.</p>
+        <a href="#aulas" class="btn btn-lime">Ver grade de aulas</a>
+      </div>
+
+      <div class="imc-card" id="imc">
+        <h2>Calculadora Rápida de IMC</h2>
+        <div class="field">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" value="74" min="30" max="250">
+        </div>
+        <div class="field">
+          <label for="altura">Altura (cm)</label>
+          <input type="number" id="altura" value="176" min="120" max="230">
+        </div>
+        <div class="imc-out">
+          <strong id="imc-val">23.9</strong>
+          <span id="imc-cat">Peso normal — Ótima base para hipertrofia</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aulas">
+      <h2>Grade de Aulas</h2>
+      <div class="chips" id="class-filters">
+        <button type="button" class="chip active" data-type="all">Todas</button>
+        <button type="button" class="chip" data-type="forca">Força</button>
+        <button type="button" class="chip" data-type="cardio">Cardio</button>
+        <button type="button" class="chip" data-type="mobilidade">Mobilidade</button>
+      </div>
+      <div class="classes-grid" id="classes-grid"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>PulseFit Performance Club &copy; 2026</span>
+    <a href="../../index.html">← Voltar ao Portfólio</a>
+  </footer>
+
+  <script>
+    const peso = document.getElementById("peso");
+    const altura = document.getElementById("altura");
+    const imcVal = document.getElementById("imc-val");
+    const imcCat = document.getElementById("imc-cat");
+
+    function calcIMC() {
+      const p = parseFloat(peso.value);
+      const h = parseFloat(altura.value) / 100;
+      if (!p || !h) return;
+      const imc = p / (h * h);
+      imcVal.textContent = imc.toFixed(1);
+      if (imc < 18.5) imcCat.textContent = "Abaixo do peso — Foco em ganho de massa";
+      else if (imc < 25) imcCat.textContent = "Peso ideal — Ótima base para performance";
+      else if (imc < 30) imcCat.textContent = "Sobrepeso — Combine força + HIIT";
+      else imcCat.textContent = "Obesidade — Recomendado acompanhamento personalizado";
+    }
+    peso.addEventListener("input", calcIMC);
+    altura.addEventListener("input", calcIMC);
+    calcIMC();
+
+    const classes = [
+      { title: "Power Lifting", type: "forca", time: "Seg · Qua · Sex · 07:00", desc: "Treino de força máxima com técnica supervisionada." },
+      { title: "HIIT Burn 45", type: "cardio", time: "Ter · Qui · 18:30", desc: "Circuitos metabólicos de alta intensidade." },
+      { title: "Flow & Mobilidade", type: "mobilidade", time: "Seg · Qui · 19:30", desc: "Liberação articular e prevenção de lesões." },
+      { title: "Kettlebell Club", type: "forca", time: "Ter · Sáb · 09:00", desc: "Potência funcional e resistência muscular." }
+    ];
+
+    const grid = document.getElementById("classes-grid");
+    function renderClasses(filter = "all") {
+      const list = filter === "all" ? classes : classes.filter((c) => c.type === filter);
+      grid.innerHTML = list.map((c) => `
+        <article class="class-card">
+          <span>${c.time}</span>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+        </article>
+      `).join("");
+    }
+    document.getElementById("class-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderClasses(btn.dataset.type);
+    });
+    renderClasses();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#09090b"/>
+  <rect x="130" y="64" width="540" height="322" rx="20" fill="#141418" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <line x1="130" y1="126" x2="670" y2="126" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="164" cy="95" r="10" fill="#818cf8"/>
+  <rect x="190" y="88" width="240" height="14" rx="7" fill="#a1a1aa"/>
+  <rect x="606" y="84" width="42" height="22" rx="6" fill="#27272a"/>
+  <!-- Command items -->
+  <rect x="150" y="144" width="500" height="44" rx="10" fill="#6366f1"/>
+  <rect x="172" y="160" width="210" height="12" rx="6" fill="#ffffff"/>
+  <rect x="150" y="200" width="500" height="40" rx="10" fill="#1c1c22"/>
+  <rect x="172" y="214" width="180" height="12" rx="6" fill="#a1a1aa"/>
+  <rect x="150" y="252" width="500" height="40" rx="10" fill="#1c1c22"/>
+  <rect x="172" y="266" width="220" height="12" rx="6" fill="#a1a1aa"/>
+  <rect x="150" y="304" width="500" height="40" rx="10" fill="#1c1c22"/>
+  <rect x="172" y="318" width="160" height="12" rx="6" fill="#a1a1aa"/>
+</svg>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Palette (Ctrl+K) — Componente UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <a href="../../index.html" class="back-link">← Voltar ao Catálogo</a>
+    <h1>Command Palette</h1>
+    <p class="subtitle">Pressione <kbd>Ctrl</kbd> + <kbd>K</kbd> ou clique abaixo para navegar com teclado (↑ ↓ Enter Esc).</p>
+
+    <button type="button" class="trigger-btn" id="open-palette">
+      <span>Buscar comando...</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <div class="toast" id="cmd-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="palette-backdrop open" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <span class="search-glyph" aria-hidden="true">⌘</span>
+        <input type="text" id="palette-input" placeholder="Digite um comando ou ação..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> executar</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
