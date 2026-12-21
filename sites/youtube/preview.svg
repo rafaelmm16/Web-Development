@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f0f0f"/>
+  <rect x="24" y="22" width="38" height="26" rx="7" fill="#ff0000"/>
+  <polygon points="39,29 39,41 49,35" fill="#ffffff"/>
+  <rect x="210" y="18" width="380" height="34" rx="17" fill="#181818" stroke="#303030"/>
+  <circle cx="754" cy="35" r="14" fill="#6366f1"/>
+  <!-- Category chips -->
+  <rect x="24" y="72" width="68" height="28" rx="8" fill="#f1f1f1"/>
+  <rect x="102" y="72" width="76" height="28" rx="8" fill="#272727"/>
+  <rect x="188" y="72" width="110" height="28" rx="8" fill="#272727"/>
+  <rect x="308" y="72" width="94" height="28" rx="8" fill="#272727"/>
+  <!-- Video Grid -->
+  <rect x="24" y="118" width="238" height="134" rx="12" fill="#27272a"/>
+  <circle cx="42" cy="274" r="14" fill="#38bdf8"/>
+  <rect x="66" y="264" width="180" height="10" rx="5" fill="#f1f1f1"/>
+  <rect x="66" y="280" width="110" height="8" rx="4" fill="#71717a"/>
+
+  <rect x="281" y="118" width="238" height="134" rx="12" fill="#1e293b"/>
+  <circle cx="299" cy="274" r="14" fill="#10b981"/>
+  <rect x="323" y="264" width="185" height="10" rx="5" fill="#f1f1f1"/>
+  <rect x="323" y="280" width="120" height="8" rx="4" fill="#71717a"/>
+
+  <rect x="538" y="118" width="238" height="134" rx="12" fill="#312e81"/>
+  <rect x="716" y="226" width="50" height="18" rx="4" fill="#cc0000"/>
+  <circle cx="556" cy="274" r="14" fill="#f59e0b"/>
+  <rect x="580" y="264" width="175" height="10" rx="5" fill="#f1f1f1"/>
+  <rect x="580" y="280" width="115" height="8" rx="4" fill="#71717a"/>
+
+  <rect x="24" y="316" width="238" height="114" rx="12" fill="#18181b"/>
+  <rect x="281" y="316" width="238" height="114" rx="12" fill="#18181b"/>
+  <rect x="538" y="316" width="238" height="114" rx="12" fill="#18181b"/>
+</svg>

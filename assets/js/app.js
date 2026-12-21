@@ -276,7 +276,7 @@
               <p class="card-description">${item.desc}</p>
 
               <div class="card-tech-list">
-                ${item.tags.map((tag) => `<span class="tech-badge">${tag}</span>`).join("")}
+                ${item.tags.map((tag) => `<button type="button" class="tech-badge" data-tag="${tag}" title="Filtrar por ${tag}">${tag}</button>`).join("")}
               </div>
 
               <div class="card-footer-actions">
@@ -395,6 +395,21 @@
       if (previewBtn) {
         e.preventDefault();
         openPreviewModal(previewBtn.dataset.previewId);
+        return;
+      }
+
+      const tagBtn = e.target.closest("[data-tag]");
+      if (tagBtn) {
+        const tag = tagBtn.dataset.tag;
+        state.category = "all";
+        state.query = tag;
+        els.searchInput.value = tag;
+        els.searchClear.style.display = "block";
+        els.searchKbd.style.display = "none";
+        updateURLCategory("all");
+        renderCategoryTabs();
+        renderProjects();
+        document.getElementById("catalog-grid").scrollIntoView({ behavior: "smooth" });
       }
     });
 
@@ -450,11 +465,17 @@
     }
 
     const backToTop = document.getElementById("btn-back-to-top");
-    if (backToTop) {
-      backToTop.addEventListener("click", (e) => {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    const fabTop = document.getElementById("fab-top");
+    const scrollToTop = (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    if (backToTop) backToTop.addEventListener("click", scrollToTop);
+    if (fabTop) {
+      fabTop.addEventListener("click", scrollToTop);
+      window.addEventListener("scroll", () => {
+        fabTop.classList.toggle("visible", window.scrollY > 360);
+      }, { passive: true });
     }
 
     if (els.modalClose) els.modalClose.addEventListener("click", closePreviewModal);
