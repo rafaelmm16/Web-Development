@@ -3,39 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Arquivo técnico e diretório de experimentos front-end: interfaces, landing pages, fluxos de autenticação, componentes CSS e estudos em JavaScript.">
+  <meta name="description" content="Portfólio técnico e laboratório de interfaces front-end: recriações de produtos, landing pages, telas de autenticação, micro-interações CSS e estudos em JavaScript.">
   <meta name="author" content="rafaelmm16">
-  <title>rafaelmm16 / Web-Development — Diretório de Projetos</title>
+  <meta name="theme-color" content="#09090b">
+  <title>rafaelmm16 / Web-Development — Catálogo de Projetos</title>
 
-  <!-- Tipografia Editorial & Monospace Técnica -->
+  <!-- Tipografia Moderna & Técnica -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Arquitetura CSS Modular (Caminhos relativos para GitHub Pages) -->
+  <!-- Arquitetura CSS Modular -->
   <link rel="stylesheet" href="./assets/css/variables.css">
   <link rel="stylesheet" href="./assets/css/layout.css">
   <link rel="stylesheet" href="./assets/css/components.css">
 </head>
 <body>
 
-  <!-- Topbar Técnica -->
+  <!-- Fundo Ambiental Sutil -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Cabeçalho Fixo Translúcido -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <a href="./index.html" class="brand-link" id="brand-link">
-          <span class="brand-owner">rafaelmm16</span>
-          <span class="brand-slash">/</span>
-          <span class="brand-repo">Web-Development</span>
+        <a href="./index.html" class="brand-link" id="brand-link" aria-label="Voltar ao início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 6L2.5 10L6 14M14 6L17.5 10L14 14M11.5 4L8.5 16"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-owner">rafaelmm16</span>
+            <span class="brand-slash">/</span>
+            <span class="brand-repo">Web-Development</span>
+          </span>
         </a>
         <span class="brand-status" title="Hospedado via GitHub Pages">
           <span class="status-dot"></span>
-          <span>gh-pages: main</span>
+          <span>Live</span>
         </span>
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn-icon" id="theme-toggle" title="Alternar tema">
+        <button type="button" class="btn-header" id="theme-toggle" title="Alternar tema claro/escuro">
           <span>Light</span>
         </button>
 
@@ -43,56 +58,85 @@
           href="https://github.com/rafaelmm16/Web-Development"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-link-ext"
+          class="btn-header btn-header-primary"
           id="github-repo-link"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          <span>Repositório</span>
+          <span>GitHub</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Masthead / Cabeçalho Editorial -->
-  <section class="masthead bg-grid-pattern">
-    <div class="container masthead-grid">
-      <div>
-        <div class="masthead-eyebrow">Arquivo de Front-End &amp; UI</div>
-        <h1 class="masthead-title">Catálogo de interfaces, componentes e estudos práticos.</h1>
-        <p class="masthead-desc">
-          Coleção organizada de implementações em HTML, CSS e JavaScript — desde recriações de produtos conhecidos e páginas de captura até algoritmos e micro-interações. Todos os diretórios rodam diretamente no navegador via GitHub Pages.
+  <!-- Hero Editorial -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-pulse" aria-hidden="true"></span>
+          <span>Front-End Showcase &amp; UI Lab</span>
+        </div>
+        <h1 class="hero-title">
+          Interfaces modernas, clones interativos e <span class="title-accent">estudos práticos.</span>
+        </h1>
+        <p class="hero-desc">
+          Coleção curada de 22 projetos desenvolvidos com HTML5, CSS3, Tailwind e JavaScript — de recriações de produtos conhecidos e landing pages responsivas até micro-interações e algoritmos executáveis no navegador.
         </p>
+        <div class="hero-cta-row">
+          <a href="#projects-section" class="btn-cta-primary">
+            <span>Explorar catálogo</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3.5v9M4 8.5l4 4 4-4"/>
+            </svg>
+          </a>
+          <button type="button" class="btn-cta-secondary" id="btn-random-project">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4.5h2.5l6 7H14M11.5 2.5l2.5 2-2.5 2M2 11.5h2.5l1.5-1.75M9.5 6.25L10.5 4.5H14M11.5 9.5l2.5 2-2.5 2"/>
+            </svg>
+            <span>Projeto aleatório</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Quadro Técnico de Especificações -->
-      <div class="spec-ledger" aria-label="Resumo técnico do repositório">
-        <div class="spec-cell">
-          <div class="spec-key">Entradas</div>
-          <div class="spec-val"><span id="stat-total">22</span> projetos</div>
+      <!-- Painel Bento de Métricas -->
+      <aside class="hero-metrics" aria-label="Resumo do repositório">
+        <div class="metric-card metric-card-featured">
+          <span class="metric-label">Total no Catálogo</span>
+          <div class="metric-value-row">
+            <strong class="metric-number" id="stat-total">22</strong>
+            <span class="metric-unit">projetos ativos</span>
+          </div>
+          <div class="metric-bar" id="category-distribution-bar" aria-hidden="true"></div>
         </div>
-        <div class="spec-cell">
-          <div class="spec-key">Diretórios</div>
-          <div class="spec-val">05 módulos</div>
+        <div class="metric-card">
+          <span class="metric-label">Módulos</span>
+          <strong class="metric-number-sm">05</strong>
+          <span class="metric-sub">Categorias organizadas</span>
         </div>
-        <div class="spec-cell">
-          <div class="spec-key">Stack Base</div>
-          <div class="spec-val">HTML / CSS / JS</div>
+        <div class="metric-card">
+          <span class="metric-label">Stack</span>
+          <strong class="metric-number-sm">Zero-Build</strong>
+          <span class="metric-sub">HTML · CSS · JS puro</span>
         </div>
-        <div class="spec-cell">
-          <div class="spec-key">Deploy</div>
-          <div class="spec-val">GitHub Actions</div>
-        </div>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Barra de Ferramentas: Filtros, Busca e Modo de Exibição -->
+  <!-- Barra de Controle Fixa -->
   <section class="toolbar-section" id="projects-section" aria-label="Filtros e busca de projetos">
     <div class="container toolbar-layout">
-      <!-- Abas de Categoria (Geradas via JS) -->
-      <nav class="filter-nav" id="filter-nav" aria-label="Categorias de projetos"></nav>
+      <!-- Abas de Categoria com Scroll Horizontal (Geradas via JS) -->
+      <div class="filter-scroll-wrap" id="filter-scroll-wrap">
+        <button type="button" class="filter-scroll-btn prev" id="filter-scroll-prev" aria-label="Rolar categorias para a esquerda" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+        </button>
+        <nav class="filter-nav" id="filter-nav" aria-label="Categorias de projetos"></nav>
+        <button type="button" class="filter-scroll-btn next" id="filter-scroll-next" aria-label="Rolar categorias para a direita" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
 
       <!-- Busca + Alternador de Visualização -->
       <div class="toolbar-controls">
@@ -105,26 +149,26 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="Filtrar por nome, pasta ou stack..."
+            placeholder="Buscar projeto, stack ou pasta..."
             autocomplete="off"
             aria-label="Filtrar projetos"
           >
           <kbd class="search-kbd" id="search-kbd" title="Pressione / para pesquisar">/</kbd>
-          <button type="button" id="search-clear" class="search-clear-btn" title="Limpar filtro">ESC</button>
+          <button type="button" id="search-clear" class="search-clear-btn" title="Limpar filtro" aria-label="Limpar busca">ESC</button>
         </div>
 
         <div class="view-switcher" role="group" aria-label="Modo de visualização">
-          <button type="button" class="view-btn active" id="btn-view-grid" title="Visualização em grade">
+          <button type="button" class="view-btn active" id="btn-view-grid" title="Visualização em grade" aria-label="Visualização em grade">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="2" width="5" height="5" rx="1"/>
-              <rect x="9" y="2" width="5" height="5" rx="1"/>
-              <rect x="2" y="9" width="5" height="5" rx="1"/>
-              <rect x="9" y="9" width="5" height="5" rx="1"/>
+              <rect x="2" y="2" width="5" height="5" rx="1.2"/>
+              <rect x="9" y="2" width="5" height="5" rx="1.2"/>
+              <rect x="2" y="9" width="5" height="5" rx="1.2"/>
+              <rect x="9" y="9" width="5" height="5" rx="1.2"/>
             </svg>
           </button>
-          <button type="button" class="view-btn" id="btn-view-list" title="Visualização em lista compacta">
+          <button type="button" class="view-btn" id="btn-view-list" title="Visualização em lista compacta" aria-label="Visualização em lista">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-              <path d="M3 4h10M3 8h10M3 12h10"/>
+              <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
             </svg>
           </button>
         </div>
@@ -136,40 +180,79 @@
   <main class="workspace-main">
     <div class="container">
       <div class="toolbar-meta">
-        <span id="active-path-label">~ / root / *</span>
-        <span id="results-summary">22 de 22 entradas</span>
+        <span class="meta-path" id="active-path-label">~/root/*</span>
+        <span class="meta-count" id="results-summary">22 de 22 projetos</span>
       </div>
 
-      <!-- Container de Projetos (Grid ou Lista) -->
+      <!-- Container de Projetos -->
       <div class="projects-container view-grid" id="projects-container">
         <noscript>Ative o JavaScript para carregar o índice interativo de projetos.</noscript>
       </div>
 
       <!-- Estado Vazio -->
       <div class="empty-state" id="empty-state">
-        <div class="empty-code">ERR_NO_MATCH</div>
-        <h2 class="empty-title">Nenhum projeto corresponde ao filtro atual</h2>
-        <p class="empty-desc">Experimente buscar por outro termo ou retornar ao diretório completo.</p>
-        <button type="button" class="btn-reset" id="btn-reset-filters">Redefinir parâmetros</button>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-4-4M8.5 11h5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="empty-title">Nenhum projeto encontrado</h2>
+        <p class="empty-desc">Não há resultados para o filtro atual. Tente outro termo ou limpe os filtros.</p>
+        <button type="button" class="btn-reset" id="btn-reset-filters">Mostrar todos os projetos</button>
       </div>
     </div>
   </main>
 
+  <!-- Modal de Pré-visualização Rápida (Interactive Live Preview) -->
+  <div class="preview-modal-backdrop" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="preview-modal-shell">
+      <div class="preview-modal-bar">
+        <div class="modal-title-group">
+          <span class="cat-dot" id="modal-cat-dot"></span>
+          <strong id="modal-project-title">Preview do Projeto</strong>
+          <span class="modal-path-pill" id="modal-project-path"></span>
+        </div>
+
+        <div class="modal-viewport-controls" role="group" aria-label="Tamanho da tela">
+          <button type="button" class="vp-btn active" data-viewport="desktop" title="Desktop (100%)">Desktop</button>
+          <button type="button" class="vp-btn" data-viewport="tablet" title="Tablet (768px)">Tablet</button>
+          <button type="button" class="vp-btn" data-viewport="mobile" title="Mobile (390px)">Mobile</button>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn" id="modal-github-link">Código</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn modal-action-primary" id="modal-open-link">Abrir nova aba ↗</a>
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Fechar pré-visualização">✕</button>
+        </div>
+      </div>
+
+      <div class="preview-modal-stage">
+        <div class="preview-iframe-wrapper vp-desktop" id="modal-iframe-wrapper">
+          <iframe id="modal-iframe" title="Pré-visualização interativa do projeto" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Rodapé -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-meta">
-        rafaelmm16/Web-Development &mdash; Arquitetura modular estática para GitHub Pages.
+      <div class="footer-brand">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>rafaelmm16 / Web-Development</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-note">Arquitetura estática modular para GitHub Pages</span>
       </div>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="https://github.com/rafaelmm16/Web-Development" target="_blank" rel="noopener noreferrer">Código-Fonte</a>
         <a href="https://github.com/rafaelmm16" target="_blank" rel="noopener noreferrer">GitHub (@rafaelmm16)</a>
-        <a href="#brand-link">Topo &uarr;</a>
+        <a href="#brand-link">Voltar ao topo ↑</a>
       </nav>
     </div>
   </footer>
 
-  <!-- Scripts Modulares (Sem necessidade de bundler, compatível com file:// e GitHub Pages) -->
+  <!-- Scripts Modulares -->
   <script src="./assets/js/projects-data.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
 </body>

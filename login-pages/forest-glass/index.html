@@ -1,35 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth — Forest Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
+<body>
+  <section class="glass-card">
+    <form id="glass-form">
+      <h1>Entrar</h1>
 
-<section>
-    <form>
-        <h1>Inicio</h1>
-        <div class="inputbox">
-            <ion-icon name="mail-outline"></ion-icon>
-            <input type="email" required>
-            <label for="">Email</label>
-        </div>
-        <div class="inputbox">
-            <ion-icon name="lock-closed-outline"></ion-icon>
-            <input type="password" required>
-            <label for="">Senha</label>
-        </div>
-        <div class="forget">
-            <label for=""><input type="checkbox">Lembrar</label>
-            <a href="">Esqueci minha senha</a>
-        </div>
-        <button>Iniciar</button>
-        <div class="register">
-            <p>Não tenho uma conta <a href="#">Registrar</a></p>
-        </div>
+      <div class="inputbox">
+        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        <input type="email" id="email" placeholder=" " autocomplete="email" required>
+        <label for="email">E-mail</label>
+      </div>
+
+      <div class="inputbox">
+        <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+        <input type="password" id="password" placeholder=" " autocomplete="current-password" required>
+        <label for="password">Senha</label>
+      </div>
+
+      <div class="forget">
+        <label><input type="checkbox" id="remember"> Lembrar acesso</label>
+        <a href="#recuperar" id="forgot-link">Esqueci minha senha</a>
+      </div>
+
+      <button type="submit">Iniciar Sessão</button>
+      <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+
+      <div class="register">
+        <p>Não tem uma conta? <a href="#registrar" id="register-link">Criar conta</a></p>
+      </div>
     </form>
-</section>
+  </section>
+
+  <script>
+    const statusMsg = document.getElementById("status-msg");
+    document.getElementById("glass-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      statusMsg.textContent = `Sessão iniciada para ${email}.`;
+    });
+    document.getElementById("forgot-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "Link de recuperação enviado (simulação).";
+    });
+    document.getElementById("register-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "Modo de cadastro rápido pronto para integração.";
+    });
+  </script>
+</body>
+</html>

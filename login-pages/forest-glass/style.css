@@ -1,139 +1,159 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
 body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    background-image: url("image.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background-image: linear-gradient(rgba(5, 10, 14, 0.35), rgba(5, 10, 14, 0.55)), url("image.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
-section {
-    position: relative;
-    max-width: 400px;
-    background-color: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: 20px;
-    backdrop-filter: blur(55px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem 3rem;
+.glass-card {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+  padding: 2.5rem 2.25rem;
+}
+
+form {
+  width: 100%;
 }
 
 h1 {
-    font-size: 2rem;
-    color: #fff;
-    text-align: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 1.6rem;
 }
 
 .inputbox {
-    position: relative;
-    margin: 3px 0;
-    max-width: 310px;
-    border-bottom: 2px solid #fff;
+  position: relative;
+  margin: 1.5rem 0;
+  width: 100%;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.75);
 }
 
 .inputbox label {
-    position: absolute;
-    top: 50%;
-    left: 5px;
-    transform: translateY(-50%);
-    color: #fff;
-    font-size: 1rem;
-    pointer-events: none;
-    transition: all 0.5s ease-in-out;
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.96rem;
+  pointer-events: none;
+  transition: all 0.25s ease;
 }
 
-input:focus~label,
-input:valid~label {
-    top: -5px;
-}
-
-button:hover {
-    background-color: rgb(255, 255, 255, 0.5);
-}
-
-.register {
-    font-size: 0.9rem;
-    color: #fff;
-    text-align: center;
-    margin: 25px 0 10px;
-}
-
-.register p a {
-    text-decoration: none;
-    color: #fff;
-    font-weight: 600;
-}
-
-.register p a:hover {
-    text-decoration: underline;
+.inputbox input:focus ~ label,
+.inputbox input:not(:placeholder-shown) ~ label {
+  top: -4px;
+  font-size: 0.78rem;
+  color: #ffffff;
 }
 
 .inputbox input {
-    width: 100%;
-    height: 60px;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 1rem;
-    padding: 35px 0 5px;
-    color: #fff;
+  width: 100%;
+  height: 52px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.96rem;
+  padding: 18px 34px 4px 4px;
+  color: #fff;
 }
 
 .inputbox ion-icon {
-    position: absolute;
-    right: 8px;
-    color: #fff;
-    font-size: 1.2rem;
-    top: 20px;
+  position: absolute;
+  right: 6px;
+  color: #fff;
+  font-size: 1.2rem;
+  top: 16px;
 }
 
 .forget {
-    margin: 35px 0;
-    font-size: 0.85rem;
-    color: #fff;
-    display: flex;
-    justify-content: space-between;
+  margin: 1.5rem 0;
+  font-size: 0.84rem;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .forget label {
-    display: flex;
-    align-items: center;
-}
-
-.forget label input {
-    margin-right: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
 }
 
 .forget a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
 }
 
 .forget a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 button {
-    width: 100%;
-    height: 40px;
-    border-radius: 40px;
-    background-color: rgb(255, 255, 255, 1);
-    border: none;
-    outline: none;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: all 0.4s ease;
+  width: 100%;
+  height: 44px;
+  border-radius: 40px;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.25s ease;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
+}
+
+.status-msg {
+  margin-top: 0.9rem;
+  min-height: 1.2em;
+  font-size: 0.82rem;
+  color: #bbf7d0;
+  text-align: center;
+}
+
+.register {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+.register p a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.register p a:hover {
+  text-decoration: underline;
 }

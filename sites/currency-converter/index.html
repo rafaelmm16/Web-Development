@@ -1,61 +1,66 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Converter Moeda</title>
-    <!-- CSS -->
-    <link rel="stylesheet" href="./css/reset.css">
-    <link rel="stylesheet" href="./css/header.css">
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/footer.css">
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <header>
-      <h1>Converter Moeda</h1>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Moedas — BRL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/header.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/footer.css">
+</head>
+<body>
+  <header>
+    <h1>Conversor de Moedas</h1>
+  </header>
 
-    <main>
-      <form id="form">
+  <main>
+    <div class="converter-card">
+      <form id="form" novalidate>
         <section class="inputs-container">
           <div class="form-group">
-            <label for="value-real">Valor a ser convertido (R$)</label>
+            <label for="value-real">Valor em Real (R$)</label>
             <input
               type="number"
-              placeholder="R$XX,XX"
+              placeholder="Ex.: 100.00"
               id="value-real"
               name="value-real"
-              max="1000000"
+              min="0.01"
+              step="0.01"
+              max="10000000"
+              value="100"
             >
           </div>
 
           <div class="form-group">
-            <label for="currency">Escolha a moeda</label>
+            <label for="currency">Moeda de destino</label>
             <select id="currency">
-              <option value="">Selecione...</option>
-              <option value="eur">Euro</option>
-              <option value="dol">Dólar</option>
+              <option value="USD">Dólar Americano (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="GBP">Libra Esterlina (GBP)</option>
+              <option value="ARS">Peso Argentino (ARS)</option>
             </select>
           </div>
         </section>
 
         <button type="submit">Converter</button>
+        <p id="error-msg" class="error-msg" role="alert"></p>
       </form>
 
-      <h2 id="result"></h2>
-    </main>
+      <div class="result-panel">
+        <h2 id="result">—</h2>
+        <p id="rate-info" class="rate-info"></p>
+      </div>
+    </div>
+  </main>
 
-    <footer>
-      <span>
-        &copy; Converter, 2023. Todos os direitos reservados.
-      </span>
-    </footer>
+  <footer>
+    <span>&copy; Conversor de Moedas &middot; <a href="../../index.html" style="color:inherit;text-decoration:underline;">Voltar ao Catálogo</a></span>
+  </footer>
 
-    <script src="./script.js"></script>
-  </body>
+  <script src="./script.js"></script>
+</body>
 </html>

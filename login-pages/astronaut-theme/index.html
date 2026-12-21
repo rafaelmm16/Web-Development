@@ -1,34 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth — Astronaut Theme</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="main-login">
-        <div class="left-login">
-            <h1>Bem Vindo <br> Iniciar Sessão</h1>
-            <img src="astronauta.svg" class="left-login-img" alt="Astronauta">
-        </div>
-        <div class="right-login">
-            <div class="card-login">
-                <h1>LOGIN</h1>
-                <div class="textfield">
-                    <label for="usuario"></label>
-                    <input type="text" name="usuario" autocomplete="off" placeholder="Usuario">
-                </div>
-                <div class="textfield">
-                    <label for="password"></label>
-                    <input type="password" name="password" placeholder="Senha">
-                </div>
-                <button class="btn-login">INICIAR</button>
-            </div>
-        </div>
+  <main class="main-login">
+    <div class="left-login">
+      <h1>Faça login<br>e entre para o nosso time</h1>
+      <img src="astronauta.svg" class="left-login-img" alt="Ilustração de astronauta flutuando">
     </div>
-</body>
 
+    <div class="right-login">
+      <form class="card-login" id="astronaut-form">
+        <h2>LOGIN</h2>
+
+        <div class="textfield">
+          <label for="usuario">Usuário</label>
+          <input type="text" id="usuario" name="usuario" autocomplete="username" placeholder="Digite seu usuário" required>
+        </div>
+
+        <div class="textfield">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+        </div>
+
+        <button type="submit" class="btn-login">Entrar</button>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("astronaut-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("usuario").value.trim();
+      const fb = document.getElementById("form-feedback");
+      fb.textContent = `Bem-vindo de volta, ${user}!`;
+      fb.classList.add("visible");
+    });
+  </script>
+</body>
 </html>

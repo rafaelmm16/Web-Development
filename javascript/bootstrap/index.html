@@ -1,86 +1,150 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-	<title>Componentes</title>
-	<meta charset="utf-8">
-
-	<!-- CSS -->
-	<link href="public/css/bootstrap.min.css" rel="stylesheet">
-	
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 — Galeria &amp; Carrossel</title>
+  <link href="public/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #0b0f19;
+      color: #f4f4f5;
+      min-height: 100vh;
+    }
+    .gallery-shell {
+      max-width: 960px;
+    }
+    .carousel-item img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+    .carousel-caption {
+      background: rgba(9, 9, 11, 0.62);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 0.85rem 1.25rem;
+    }
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 0;
+      background: transparent;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .thumb-btn:hover,
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: #6366f1;
+      transform: translateY(-2px);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 576px) {
+      .carousel-item img { height: 280px; }
+    }
+  </style>
 </head>
 <body>
+  <main class="container gallery-shell py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <div>
+        <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 mb-2">Bootstrap 5</span>
+        <h1 class="h3 fw-bold mb-0">Galeria &amp; Carrossel Interativo</h1>
+      </div>
+      <a href="../../index.html" class="btn btn-outline-light btn-sm">← Voltar ao Catálogo</a>
+    </div>
 
-	<div class="container" >
-		<h1>Carrosel</h1>
-		<div id="meu_slideshow" class="carousel slide carousel-fade" data-ride="carousel" style="text-align: center">
+    <div id="meu_slideshow" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow-lg border border-secondary border-opacity-25" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#meu_slideshow" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#meu_slideshow" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#meu_slideshow" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#meu_slideshow" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      </div>
 
-			<!-- indicadores -->
-			<ol class="carousel-indicators">
-				<li data-target="#meu_slideshow" data-slide-to="0" class="active"></li>
-				<li data-target="#meu_slideshow" data-slide-to="1"></li>
-				<li data-target="#meu_slideshow" data-slide-to="2"></li>
-			</ol>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="public/img/natureza1.jpg" class="d-block w-100" alt="Ponte sobre o rio cercada pela natureza">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="mb-1">Ponte sobre o Rio</h5>
+            <p class="mb-0 small text-light text-opacity-75">Paisagem natural em composição equilibrada.</p>
+          </div>
+        </div>
 
-			<!-- conteudo = imagens -->
-			<div class="carousel-inner">
-				<!-- imagem 1 -->
-				<div class="carousel-item active">
-					<img src="public/img/natureza1.jpg" alt="Imagem da uma ponte sobre o rio" style="max-height: 500px">
+        <div class="carousel-item">
+          <img src="public/img/natureza2.jpg" class="d-block w-100" alt="Floresta no outono com folhagem dourada">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="mb-1">Tarde de Outono</h5>
+            <p class="mb-0 small text-light text-opacity-75">Cores quentes da estação em trilha na floresta.</p>
+          </div>
+        </div>
 
-					<div class="carousel-caption d-none d-md-block">
-						<h5>Natureza 1</h5>
-						<p>Ponte sobre o rio</p>
-					</div>
-				</div>
-				
+        <div class="carousel-item">
+          <img src="public/img/natureza3.jpg" class="d-block w-100" alt="Nascer do sol no horizonte">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="mb-1">Nascer do Sol</h5>
+            <p class="mb-0 small text-light text-opacity-75">Primeiros raios de luz iluminando a paisagem.</p>
+          </div>
+        </div>
 
-				<!-- imagem 2 -->
-				<div class="carousel-item">
+        <div class="carousel-item">
+          <img src="public/img/natureza4.jpeg" class="d-block w-100" alt="Cenário natural panorâmico">
+          <div class="carousel-caption d-none d-md-block">
+            <h5 class="mb-1">Horizonte Sereno</h5>
+            <p class="mb-0 small text-light text-opacity-75">Vista panorâmica de águas calmas e céu aberto.</p>
+          </div>
+        </div>
+      </div>
 
-					<img src="public/img/natureza2.jpg" alt="Floresta no outono" style="max-height: 500px">
+      <button class="carousel-control-prev" type="button" data-bs-target="#meu_slideshow" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
 
-					<div class="carousel-caption d-none d-md-block">
-						<h5>Natureza 2</h5>
-						<p>Tarde de outono</p>
-					</div>
+      <button class="carousel-control-next" type="button" data-bs-target="#meu_slideshow" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
 
-				</div>
-				
+    <div class="row g-3 mt-3" id="thumbs-row">
+      <div class="col-3">
+        <button type="button" class="thumb-btn active w-100" data-bs-target="#meu_slideshow" data-bs-slide-to="0" aria-label="Ver imagem 1">
+          <img src="public/img/natureza1.jpg" alt="Miniatura 1">
+        </button>
+      </div>
+      <div class="col-3">
+        <button type="button" class="thumb-btn w-100" data-bs-target="#meu_slideshow" data-bs-slide-to="1" aria-label="Ver imagem 2">
+          <img src="public/img/natureza2.jpg" alt="Miniatura 2">
+        </button>
+      </div>
+      <div class="col-3">
+        <button type="button" class="thumb-btn w-100" data-bs-target="#meu_slideshow" data-bs-slide-to="2" aria-label="Ver imagem 3">
+          <img src="public/img/natureza3.jpg" alt="Miniatura 3">
+        </button>
+      </div>
+      <div class="col-3">
+        <button type="button" class="thumb-btn w-100" data-bs-target="#meu_slideshow" data-bs-slide-to="3" aria-label="Ver imagem 4">
+          <img src="public/img/natureza4.jpeg" alt="Miniatura 4">
+        </button>
+      </div>
+    </div>
+  </main>
 
-				<!-- imagem 3 -->
-				<div class="carousel-item">
-					<img src="public/img/natureza3.jpg" alt="Nascer do sol" style="max-height: 500px">
-					<div class="carousel-caption d-none d-md-block">
-						<h5>Natureza 3</h5>
-						<p>Nascer do sol</p>
-					</div>
-				</div>
-				
-
-			</div>
-			<!-- voltar -->
-			<a class="carousel-control-prev" href="#meu_slideshow" data-slide="prev">
-				<span class="carousel-control-prev-icon"></span>
-				<span class="sr-only">Anterior</span>
-			</a>
-
-			<!-- avançar -->
-			<a class="carousel-control-next" href="#meu_slideshow" data-slide="next">
-				<span class="carousel-control-next-icon"></span>
-				<span class="sr-only">Posterior</span>
-			</a>
-		</div>
-		
-		
-
-	</div>
-
-
-	<footer>
-		<!-- JS -->
-		<script src="public/js/jquery.js"></script>
-		<script src="public/js/bootstrap.bundle.min.js"></script>
-	</footer>
-
+  <script src="public/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const carouselEl = document.getElementById("meu_slideshow");
+    const thumbs = document.querySelectorAll("#thumbs-row .thumb-btn");
+    carouselEl.addEventListener("slid.bs.carousel", (event) => {
+      thumbs.forEach((btn, idx) => btn.classList.toggle("active", idx === event.to));
+    });
+  </script>
 </body>
 </html>

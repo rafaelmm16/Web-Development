@@ -533,8 +533,34 @@ function setupEventListeners() {
   });
 
   // Modal action buttons
+  const modalLikeBtn = document.getElementById("modal-like-btn");
+  const bellBtn = document.getElementById("bell-btn");
+  const likedSet = new Set(JSON.parse(localStorage.getItem("netflix_liked") || "[]"));
+
   modalPlayAction.addEventListener("click", () => playMovie(activeMovie.id));
   modalAddList.addEventListener("click", () => toggleList(activeMovie.id));
+
+  if (modalLikeBtn) {
+    modalLikeBtn.addEventListener("click", () => {
+      if (!activeMovie) return;
+      if (likedSet.has(activeMovie.id)) {
+        likedSet.delete(activeMovie.id);
+        modalLikeBtn.innerHTML = '<i class="far fa-thumbs-up"></i>';
+        showToast(`Avaliação removida de "${activeMovie.title}".`);
+      } else {
+        likedSet.add(activeMovie.id);
+        modalLikeBtn.innerHTML = '<i class="fas fa-thumbs-up" style="color:#46d369"></i>';
+        showToast(`Você curtiu "${activeMovie.title}"!`);
+      }
+      localStorage.setItem("netflix_liked", JSON.stringify([...likedSet]));
+    });
+  }
+
+  if (bellBtn) {
+    bellBtn.addEventListener("click", () => {
+      showToast("Novidade: novos episódios de Stranger Things disponíveis em 4K!");
+    });
+  }
 
   // Banner Actions
   bannerPlayBtn.addEventListener("click", () => playMovie("stranger-things"));

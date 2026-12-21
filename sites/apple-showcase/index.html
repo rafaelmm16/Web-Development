@@ -1,93 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Maçãs</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Maçãs — Product Showcase</title>
 </head>
-
 <body>
-    <section class="product">
-        <div class="product__photo">
-            <div class="photo-container">
-                <div class="photo-main">
-                    <div class="controls">
-                        <i class="material-icons">share</i>
-                        <i class="material-icons">favorite_border</i>
-                    </div>
-                    <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537291846/codepen/delicious-apples/green-apple-with-slice.png"
-                        alt="fatia de maçã verde">
-                </div>
-                <div class="photo-album">
-                    <ul>
-                        <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302064/codepen/delicious-apples/green-apple2.png"
-                                alt="maçã verde"></li>
-                        <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303532/codepen/delicious-apples/half-apple.png"
-                                alt="metade de maçã"></li>
-                        <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303160/codepen/delicious-apples/green-apple-flipped.png"
-                                alt="maçã verde"></li>
-                        <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303708/codepen/delicious-apples/apple-top.png"
-                                alt="topo de maçã"></li>
-                    </ul>
-                </div>
-            </div>
+  <section class="product">
+    <div class="product__photo">
+      <div class="photo-container">
+        <div class="photo-main" id="photo-main-bg">
+          <div class="controls">
+            <button type="button" class="icon-btn" id="share-btn" title="Compartilhar produto" aria-label="Compartilhar">
+              <i class="material-icons">share</i>
+            </button>
+            <button type="button" class="icon-btn" id="fav-btn" title="Favoritar" aria-label="Favoritar">
+              <i class="material-icons" id="fav-icon">favorite_border</i>
+            </button>
+          </div>
+          <img
+            id="main-product-img"
+            src="https://res.cloudinary.com/john-mantas/image/upload/v1537291846/codepen/delicious-apples/green-apple-with-slice.png"
+            alt="Maçã verde fatiada"
+          >
         </div>
-        <div class="product__info">
-            <div class="title">
-                <h1>Maçã</h1>
-                <span>COD: 4559</span>
-            </div>
-            <div class="price">
-                R$ <span>7.93</span>
-            </div>
-            <div class="variant" id="variant-section">
-                <h3>SELECIONE UMA COR</h3>
-                <ul>
-                    <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302064/codepen/delicious-apples/green-apple2.png"
-                            alt="maçã verde"></li>
-                    <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302752/codepen/delicious-apples/yellow-apple.png"
-                            alt="maçã amarela"></li>
-                    <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302427/codepen/delicious-apples/orange-apple.png"
-                            alt="maçã laranja"></li>
-                    <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302285/codepen/delicious-apples/red-apple.png"
-                            alt="maçã vermelha"></li>
-                </ul>
-            </div>
-            <div class="description">
-                <h3>BENEFÍCIOS</h3>
-                <ul>
-                    <li>As maçãs são nutritivas</li>
-                    <li>As maçãs podem ser boas para perda de peso;</li>
-                    <li>As maçãs podem ser boas para a saúde óssea;</li>
-                    <li>Elas estão ligadas a um menor risco de diabetes.</li>
-                </ul>
-            </div>
-            <button class="buy--btn">ADICIONE AO CARRINHO</button>
+        <div class="photo-album" id="photo-album">
+          <ul>
+            <li class="active"><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302064/codepen/delicious-apples/green-apple2.png" alt="Maçã verde"></li>
+            <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303532/codepen/delicious-apples/half-apple.png" alt="Metade de maçã"></li>
+            <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303160/codepen/delicious-apples/green-apple-flipped.png" alt="Maçã verde invertida"></li>
+            <li><img src="https://res.cloudinary.com/john-mantas/image/upload/v1537303708/codepen/delicious-apples/apple-top.png" alt="Topo de maçã"></li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <script>
-        const variantSection = document.getElementById('variant-section');
+    <div class="product__info">
+      <div class="title">
+        <h1 id="product-name">Maçã Verde</h1>
+        <span>COD: 4559</span>
+      </div>
+      <div class="price">
+        R$ <span id="product-price">7,93</span>
+      </div>
 
-        variantSection.addEventListener('click', function (event) {
-            if (event.target.tagName === 'IMG') {
+      <div class="variant" id="variant-section">
+        <h3>SELECIONE UMA COR</h3>
+        <ul>
+          <li class="selected" data-name="Maçã Verde" data-price="7,93" data-bg="radial-gradient(#e5f89e, #96e001)">
+            <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302064/codepen/delicious-apples/green-apple2.png" alt="Maçã verde">
+          </li>
+          <li data-name="Maçã Amarela" data-price="8,40" data-bg="radial-gradient(#fef08a, #eab308)">
+            <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302752/codepen/delicious-apples/yellow-apple.png" alt="Maçã amarela">
+          </li>
+          <li data-name="Maçã Laranja" data-price="8,90" data-bg="radial-gradient(#fed7aa, #f97316)">
+            <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302427/codepen/delicious-apples/orange-apple.png" alt="Maçã laranja">
+          </li>
+          <li data-name="Maçã Vermelha" data-price="7,50" data-bg="radial-gradient(#fecaca, #ef4444)">
+            <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302285/codepen/delicious-apples/red-apple.png" alt="Maçã vermelha">
+          </li>
+        </ul>
+      </div>
 
-                const mainImage = document.querySelector('.photo-main img');
-                mainImage.src = event.target.src;
-                mainImage.alt = event.target.alt;
+      <div class="description">
+        <h3>BENEFÍCIOS</h3>
+        <ul>
+          <li>Ricas em fibras e antioxidantes naturais;</li>
+          <li>Auxiliam no controle de peso e saciedade;</li>
+          <li>Contribuem para a saúde óssea e cardiovascular;</li>
+          <li>Associadas a menor risco de diabetes tipo 2.</li>
+        </ul>
+      </div>
 
-                const selectedImages = variantSection.querySelectorAll('.selected');
-                selectedImages.forEach(img => img.classList.remove('selected'));
-                event.target.classList.add('selected');
+      <button type="button" class="buy--btn" id="buy-btn">
+        ADICIONAR AO CARRINHO <span id="cart-count" class="cart-badge" hidden>0</span>
+      </button>
+      <p class="toast-msg" id="toast-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
 
+  <script>
+    const mainImage = document.getElementById("main-product-img");
+    const photoMainBg = document.getElementById("photo-main-bg");
+    const productName = document.getElementById("product-name");
+    const productPrice = document.getElementById("product-price");
+    const variantSection = document.getElementById("variant-section");
+    const photoAlbum = document.getElementById("photo-album");
+    const favBtn = document.getElementById("fav-btn");
+    const favIcon = document.getElementById("fav-icon");
+    const shareBtn = document.getElementById("share-btn");
+    const buyBtn = document.getElementById("buy-btn");
+    const cartCountEl = document.getElementById("cart-count");
+    const toastMsg = document.getElementById("toast-msg");
 
-                console.log('Clicou na imagem:', event.target.src);
-            }
-        });
-    </script>
+    let cartCount = 0;
+    let isFav = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastMsg.textContent = msg;
+      toastTimer = setTimeout(() => { toastMsg.textContent = ""; }, 2600);
+    }
+
+    variantSection.addEventListener("click", (event) => {
+      const li = event.target.closest("li");
+      if (!li) return;
+      const img = li.querySelector("img");
+      mainImage.src = img.src;
+      mainImage.alt = img.alt;
+      productName.textContent = li.dataset.name;
+      productPrice.textContent = li.dataset.price;
+      photoMainBg.style.background = li.dataset.bg;
+
+      variantSection.querySelectorAll("li").forEach((el) => el.classList.remove("selected"));
+      li.classList.add("selected");
+    });
+
+    photoAlbum.addEventListener("click", (event) => {
+      const li = event.target.closest("li");
+      if (!li) return;
+      const img = li.querySelector("img");
+      mainImage.src = img.src;
+      mainImage.alt = img.alt;
+
+      photoAlbum.querySelectorAll("li").forEach((el) => el.classList.remove("active"));
+      li.classList.add("active");
+    });
+
+    favBtn.addEventListener("click", () => {
+      isFav = !isFav;
+      favIcon.textContent = isFav ? "favorite" : "favorite_border";
+      favBtn.classList.toggle("is-fav", isFav);
+      showToast(isFav ? "Adicionado aos favoritos!" : "Removido dos favoritos.");
+    });
+
+    shareBtn.addEventListener("click", () => {
+      showToast(`Link de "${productName.textContent}" pronto para compartilhar!`);
+    });
+
+    buyBtn.addEventListener("click", () => {
+      cartCount += 1;
+      cartCountEl.textContent = cartCount;
+      cartCountEl.hidden = false;
+      showToast(`${productName.textContent} adicionada ao carrinho (${cartCount}).`);
+    });
+  </script>
 </body>
-
 </html>

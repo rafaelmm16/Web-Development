@@ -1,52 +1,181 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pinterest</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinterest — Masonry Feed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
-
 <body>
-    <nav>
-        <a href="index.html">Tudo
-            <span></span>
-        </a>
-        <a href="https://github.com/rafaelmm16">@rafaelmm16</a>
-        <a href="#">Landscape</a>
-        <a href="#">Anime</a>
-        <a href="#">Wallpapers</a>
-    </nav>
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="../../index.html" class="brand" title="Voltar ao Catálogo">
+        <span class="pin-logo">P</span>
+        <span class="brand-name">Pinterest</span>
+      </a>
 
-    <main>
-        <img src="https://media.istockphoto.com/id/1317323736/pt/foto/a-view-up-into-the-trees-direction-sky.jpg?s=612x612&w=0&k=20&c=u92MeBnlqTibkSDqZh8J6k5ilRwS0AK9xAYqpO2gf8k="
-            alt="Trees">
-        <img src="https://media.istockphoto.com/id/1381637603/pt/foto/mountain-landscape.jpg?s=612x612&w=0&k=20&c=8wlze6iv7gjmwWqxq5dnx_Uq1bHzlewfYfsUBUaMMBQ="
-            alt="Flowers">
-        <img src="https://images.pexels.com/photos/18332225/pexels-photo-18332225/free-photo-of-imagens-cinematograficas-de-ruslancafar.jpeg"
-            alt="Lady on night">
-        <img src="https://media.istockphoto.com/id/1344939844/pt/foto/hand-holding-drawing-virtual-lightbulb-with-brain-on-bokeh-background-for-creative-and-smart.jpg?s=612x612&w=0&k=20&c=XkHzGN7e_OH-aJs9znef5CCMxkMdtjHRhyiLDfPWItQ="
-            alt="Idea">
-        <img src="https://media.istockphoto.com/id/1172427455/pt/foto/beautiful-sunset-over-the-tropical-sea.jpg?s=612x612&w=0&k=20&c=fF3fMwiEVD66NhLTJoi3mQ_TXYlW0Rc4yEX8iTkqWZs="
-            alt="Sunset">
-        <img src="https://www.publicdomainpictures.net/pictures/100000/nahled/pictures-that-look-like-letters-14091440952gI.jpg"
-            alt="Ferris wheel">
-    </main>
+      <div class="search-wrap">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+        <input type="search" id="pin-search" placeholder="Pesquisar ideias, paisagens, design..." autocomplete="off">
+      </div>
 
-    <footer>
-        <ion-icon name="home"></ion-icon>
-        <ion-icon name="search"></ion-icon>
-        <ion-icon name="add"></ion-icon>
-        <ion-icon name="chatbubble-ellipses"></ion-icon>
+      <nav class="cat-nav" id="cat-nav" aria-label="Categorias">
+        <button type="button" class="cat-pill active" data-cat="all">Tudo</button>
+        <button type="button" class="cat-pill" data-cat="landscape">Paisagens</button>
+        <button type="button" class="cat-pill" data-cat="urban">Urbano</button>
+        <button type="button" class="cat-pill" data-cat="creative">Criativo</button>
+        <button type="button" class="cat-pill" data-cat="saved">Salvos (<span id="saved-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="masonry-feed" id="masonry-feed"></main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-meta">
         <div>
-            <img src="https://github.com/rafaelmm16.png">
+          <h2 id="lightbox-title"></h2>
+          <span id="lightbox-cat"></span>
         </div>
-    </footer>
-</body>
+        <button type="button" class="btn-save" id="lightbox-save">Salvar</button>
+      </div>
+    </div>
+  </div>
 
+  <footer class="bottom-nav">
+    <button type="button" class="nav-icon-btn active" data-cat="all" aria-label="Início"><ion-icon name="home"></ion-icon></button>
+    <button type="button" class="nav-icon-btn" id="focus-search" aria-label="Buscar"><ion-icon name="search"></ion-icon></button>
+    <button type="button" class="nav-icon-btn" data-cat="saved" aria-label="Salvos"><ion-icon name="bookmark"></ion-icon></button>
+    <a href="https://github.com/rafaelmm16" target="_blank" rel="noopener noreferrer" class="avatar-link" title="@rafaelmm16">
+      <img src="https://github.com/rafaelmm16.png" alt="Perfil rafaelmm16">
+    </a>
+  </footer>
+
+  <script>
+    const pins = [
+      { id: 1, title: "Copa das Árvores", category: "landscape", img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, title: "Montanhas ao Amanhecer", category: "landscape", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, title: "Retrato Noturno Urbano", category: "urban", img: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, title: "Ideia Luminosa", category: "creative", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, title: "Pôr do Sol Tropical", category: "landscape", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, title: "Arquitetura Minimalista", category: "urban", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
+      { id: 7, title: "Estúdio Criativo", category: "creative", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, title: "Neon em Tóquio", category: "urban", img: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" },
+      { id: 9, title: "Lago Espelhado", category: "landscape", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80" },
+      { id: 10, title: "Formas Abstratas 3D", category: "creative", img: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const savedIds = new Set(JSON.parse(localStorage.getItem("pin_saved") || "[]"));
+    let activeCat = "all";
+    let query = "";
+    let activePin = null;
+
+    const feed = document.getElementById("masonry-feed");
+    const savedCount = document.getElementById("saved-count");
+    const searchInput = document.getElementById("pin-search");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbCat = document.getElementById("lightbox-cat");
+    const lbSave = document.getElementById("lightbox-save");
+
+    function toggleSave(id, e) {
+      if (e) e.stopPropagation();
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      localStorage.setItem("pin_saved", JSON.stringify([...savedIds]));
+      render();
+      if (activePin && activePin.id === id) {
+        lbSave.textContent = savedIds.has(id) ? "Salvo ✓" : "Salvar";
+      }
+    }
+
+    function openLightbox(pin) {
+      activePin = pin;
+      lbImg.src = pin.img;
+      lbImg.alt = pin.title;
+      lbTitle.textContent = pin.title;
+      lbCat.textContent = `#${pin.category}`;
+      lbSave.textContent = savedIds.has(pin.id) ? "Salvo ✓" : "Salvar";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    function render() {
+      savedCount.textContent = savedIds.size;
+      const filtered = pins.filter((p) => {
+        const matchCat = activeCat === "all" ? true : activeCat === "saved" ? savedIds.has(p.id) : p.category === activeCat;
+        const matchQuery = !query || p.title.toLowerCase().includes(query) || p.category.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<p class="empty-msg">Nenhum pin encontrado nesta seleção.</p>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map((p) => {
+        const isSaved = savedIds.has(p.id);
+        return `
+          <article class="pin-card" data-id="${p.id}">
+            <img src="${p.img}" alt="${p.title}" loading="lazy">
+            <div class="pin-overlay">
+              <button type="button" class="btn-save ${isSaved ? "saved" : ""}" data-save-id="${p.id}">
+                ${isSaved ? "Salvo ✓" : "Salvar"}
+              </button>
+              <span class="pin-title">${p.title}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    feed.addEventListener("click", (e) => {
+      const saveBtn = e.target.closest("[data-save-id]");
+      if (saveBtn) {
+        toggleSave(Number(saveBtn.dataset.saveId), e);
+        return;
+      }
+      const card = e.target.closest(".pin-card");
+      if (card) {
+        const pin = pins.find((p) => p.id === Number(card.dataset.id));
+        if (pin) openLightbox(pin);
+      }
+    });
+
+    document.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll(".cat-pill").forEach((el) => el.classList.toggle("active", el.dataset.cat === activeCat));
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    document.getElementById("focus-search").addEventListener("click", () => searchInput.focus());
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    lbSave.addEventListener("click", () => { if (activePin) toggleSave(activePin.id); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    render();
+  </script>
+</body>
 </html>

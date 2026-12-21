@@ -1,39 +1,40 @@
-// Create Variables and Select from HTML
-//const allLoadings = document.querySelectorAll(".loading");
-const toggler = document.getElementById("toggle");
-const toggleButton = document.getElementById('toggle');
-const icon = document.getElementById('icon');
+const toggleButton = document.getElementById("toggle");
+const reloadButton = document.getElementById("reload-btn");
+const icon = document.getElementById("icon");
+const loadingElements = document.querySelectorAll(".loading");
 
-toggleButton.addEventListener('click', () => {
-    // Toggle between sun and moon icons
-    icon.classList.toggle('fa-sun');
-    icon.classList.toggle('fa-moon');
-});
+let loadTimer = null;
 
-
-function toggleDarkMode() {
-  document.body.classList.toggle("dark-mode");
-  // Savethe theme preference to Local Storage
-  const isDarkModeEnabled = document.body.classList.contains("dark-mode");
-  localStorage.setItem("darkmode", isDarkModeEnabled);
+function syncThemeIcon(isDark) {
+  icon.classList.toggle("fa-sun", isDark);
+  icon.classList.toggle("fa-moon", !isDark);
 }
 
-toggler.addEventListener("click", toggleDarkMode);
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  localStorage.setItem("darkmode", String(isDark));
+  syncThemeIcon(isDark);
+}
 
-window.addEventListener("load", () => {
-  // Retrieve the Theme Preference from Local Storage
-  const isDarkModeEnabled = localStorage.getItem("darkmode");
+function simulateLoading(duration = 1600) {
+  clearTimeout(loadTimer);
+  loadingElements.forEach((el) => el.classList.add("loading"));
 
-  // Set the Theme based off of the Saved Preference
-  if (isDarkModeEnabled === "true") {
-    document.body.classList.add("dark-mode");
-  } else {
-    document.body.classList.remove("dark-mode");
-  }
+  loadTimer = setTimeout(() => {
+    loadingElements.forEach((el) => el.classList.remove("loading"));
+  }, duration);
+}
 
-  //   setInterval(() => {
-  //     allLoadings.forEach((item) => {
-  //       item.classList.remove("loading");
-  //     }, 2000);
-  //   });
+toggleButton.addEventListener("click", () => {
+  const isDark = !document.body.classList.contains("dark-mode");
+  applyTheme(isDark);
+});
+
+reloadButton.addEventListener("click", () => simulateLoading(1600));
+
+window.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("darkmode");
+  const isDark = saved === null ? true : saved === "true";
+  applyTheme(isDark);
+  simulateLoading(1500);
 });

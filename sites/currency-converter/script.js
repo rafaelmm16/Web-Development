@@ -1,53 +1,72 @@
 const form = document.getElementById("form");
-form.addEventListener("submit", handleSubmit);
-
 const inputValue = document.getElementById("value-real");
 const selectedCurrency = document.getElementById("currency");
-const result = document.getElementById("result");
-let valueConverted = 0;
+const resultEl = document.getElementById("result");
+const rateInfoEl = document.getElementById("rate-info");
+const errorMsgEl = document.getElementById("error-msg");
 
-function handleSubmit(e) {
-  e.preventDefault();
+// Taxas de referência (fallback caso a API esteja indisponível)
+const rates = {
+  USD: { rate: 5.50, locale: "en-US", label: "Dólar (USD)" },
+  EUR: { rate: 6.00, locale: "de-DE", label: "Euro (EUR)" },
+  GBP: { rate: 7.10, locale: "en-GB", label: "Libra (GBP)" },
+  ARS: { rate: 0.0055, locale: "es-AR", label: "Peso Argentino (ARS)" }
+};
 
-  if (!inputValue.value || inputValue.value < 0) {
-    alert("Informe um valor correto!");
-    return;
-  } else if (!selectedCurrency.value) {
-    alert("Escolha uma moeda!");
+let rateSource = "Taxa de referência local";
+
+async function fetchLiveRates() {
+  try {
+    const res = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,GBP-BRL,ARS-BRL");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.USDBRL) rates.USD.rate = parseFloat(data.USDBRL.bid);
+    if (data.EURBRL) rates.EUR.rate = parseFloat(data.EURBRL.bid);
+    if (data.GBPBRL) rates.GBP.rate = parseFloat(data.GBPBRL.bid);
+    if (data.ARSBRL) rates.ARS.rate = parseFloat(data.ARSBRL.bid);
+    rateSource = "Cotação em tempo real (AwesomeAPI)";
+    convert(false);
+  } catch (_) {
+    // Mantém taxas de fallback silenciosamente
+  }
+}
+
+function convert(animate = true) {
+  const amount = parseFloat(inputValue.value);
+  const code = selectedCurrency.value;
+
+  if (Number.isNaN(amount) || amount <= 0) {
+    errorMsgEl.textContent = "Informe um valor numérico maior que zero.";
     return;
   }
 
-  converter();
-}
+  errorMsgEl.textContent = "";
+  const cfg = rates[code];
+  const converted = amount / cfg.rate;
 
-function converter() {
-  if (selectedCurrency.value === "eur") {
-    valueConverted = inputValue.value / 5.3;
-    result.innerHTML = valueFormatter("pt-BR", "EUR");
-
-    animateResult();
-  } else if (selectedCurrency.value === "dol") {
-    valueConverted = inputValue.value / 5.03;
-    result.innerHTML = valueFormatter("en-US", "USD");
-
-    animateResult();
-  }
-
-  inputValue.value = "";
-  selectedCurrency.value = "";
-}
-
-function valueFormatter(locale, currency) {
-  const value = valueConverted.toLocaleString(`${locale}`, {
+  const formatted = converted.toLocaleString(cfg.locale, {
     style: "currency",
-    currency: `${currency}`,
+    currency: code
   });
-  return `<span>💵</span> ${value} <span>💵</span>`;
+
+  resultEl.textContent = formatted;
+  rateInfoEl.textContent = `1 ${code} ≈ R$ ${cfg.rate.toFixed(4)} · ${rateSource}`;
+
+  if (animate && resultEl.animate) {
+    resultEl.animate(
+      [{ opacity: 0.3, transform: "translateY(-10px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 280, easing: "ease-out" }
+    );
+  }
 }
 
-function animateResult() {
-  return result.animate(
-    [{ transform: "translateY(-150px)" }, { transform: "translateY(0px)" }],
-    { duration: 650 }
-  );
-}
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  convert(true);
+});
+
+inputValue.addEventListener("input", () => convert(false));
+selectedCurrency.addEventListener("change", () => convert(true));
+
+convert(false);
+fetchLiveRates();

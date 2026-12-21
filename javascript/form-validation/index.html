@@ -3,198 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Validação de Formulário - JavaScript</title>
+  <title>Validação de Formulário — JavaScript Vanilla</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 75%);
       color: #f8fafc;
-      padding: 20px;
+      padding: 1.5rem;
     }
-
     .card {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(24, 24, 27, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(16px);
-      padding: 2.5rem;
+      padding: 2.25rem;
       border-radius: 1.25rem;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      max-width: 460px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
-
     .badge {
       display: inline-block;
-      padding: 0.35rem 0.75rem;
-      background: rgba(99, 102, 241, 0.2);
+      padding: 0.3rem 0.75rem;
+      background: rgba(99, 102, 241, 0.18);
       color: #a5b4fc;
-      border-radius: 9999px;
-      font-size: 0.8rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 600;
-      margin-bottom: 1rem;
-      letter-spacing: 0.05em;
+      margin-bottom: 0.85rem;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-
-    p.subtitle {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      margin-bottom: 1.75rem;
-      line-height: 1.5;
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-      color: #cbd5e1;
-    }
-
-    input[type="text"] {
+    h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+    p.subtitle { color: #94a3b8; font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.15rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 500; margin-bottom: 0.4rem; color: #cbd5e1; }
+    input {
       width: 100%;
-      padding: 0.85rem 1rem;
-      background: #0f172a;
+      padding: 0.78rem 0.95rem;
+      background: #09090b;
       border: 1px solid #334155;
-      border-radius: 0.75rem;
+      border-radius: 0.65rem;
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    input[type="text"]:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22); }
+    input.is-valid { border-color: #22c55e; }
+    input.is-invalid { border-color: #ef4444; }
+    .field-msg {
+      display: block;
+      font-size: 0.78rem;
+      margin-top: 0.35rem;
+      min-height: 1.1em;
+      color: #fca5a5;
     }
-
+    .field-msg.ok { color: #86efac; }
+    .strength-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #27272a;
+      margin-top: 0.45rem;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
     .btn-submit {
       width: 100%;
-      padding: 0.9rem;
+      margin-top: 0.5rem;
+      padding: 0.88rem;
       background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
       border: none;
-      border-radius: 0.75rem;
+      border-radius: 0.7rem;
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
-    }
-
-    .btn-submit:active {
-      transform: translateY(0);
-    }
-
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(99, 102, 241, 0.4); }
     .feedback {
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
       padding: 0.85rem 1rem;
-      border-radius: 0.75rem;
-      font-size: 0.9rem;
+      border-radius: 0.7rem;
+      font-size: 0.88rem;
       display: none;
-      animation: fadeIn 0.3s ease;
     }
-
-    .feedback.error {
-      display: block;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      color: #fca5a5;
-    }
-
-    .feedback.success {
-      display: block;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #86efac;
-    }
-
-    .back-home {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.2s ease;
-    }
-
-    .back-home:hover {
-      color: #ffffff;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .feedback.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .feedback.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; }
+    .back-home { display: inline-block; margin-top: 1.35rem; color: #94a3b8; text-decoration: none; font-size: 0.86rem; }
+    .back-home:hover { color: #ffffff; }
   </style>
 </head>
 <body>
-
   <div class="card">
-    <span class="badge">Curso de JavaScript</span>
+    <span class="badge">JavaScript Vanilla</span>
     <h1>Validação de Formulário</h1>
-    <p class="subtitle">Exemplo prático de validação de campos usando JavaScript Vanilla.</p>
+    <p class="subtitle">Validação em tempo real com regras por campo e indicador de força de senha.</p>
 
-    <form id="form-exemplo" onsubmit="return handleValidate(event)">
+    <form id="form-exemplo" novalidate>
       <div class="form-group">
         <label for="nome">Nome Completo</label>
-        <input type="text" name="nome" id="nome" placeholder="Insira seu nome aqui">
+        <input type="text" name="nome" id="nome" placeholder="Ex.: Rafael Martins" autocomplete="name">
+        <small class="field-msg" id="msg-nome"></small>
       </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="email" placeholder="voce@exemplo.com" autocomplete="email">
+        <small class="field-msg" id="msg-email"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" id="senha" placeholder="Mínimo 8 caracteres">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <small class="field-msg" id="msg-senha"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmar-senha">Confirmar Senha</label>
+        <input type="password" name="confirmar-senha" id="confirmar-senha" placeholder="Repita sua senha">
+        <small class="field-msg" id="msg-confirmar"></small>
+      </div>
+
       <button type="submit" class="btn-submit">Validar e Enviar</button>
-      <div id="feedback" class="feedback"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
     </form>
 
-    <a href="../../index.html" class="back-home">
-      ← Voltar para o Hub de Projetos
-    </a>
+    <a href="../../index.html" class="back-home">← Voltar para o Catálogo</a>
   </div>
 
   <script src="script.js"></script>
-  <script>
-    function handleValidate(e) {
-      e.preventDefault();
-      const feedback = document.getElementById('feedback');
-      const nome = document.getElementById('nome');
-
-      if (!nome.value.trim()) {
-        feedback.className = 'feedback error';
-        feedback.textContent = '❌ Campo nome não pode estar em branco.';
-      } else {
-        feedback.className = 'feedback success';
-        feedback.textContent = `✅ Olá, ${nome.value.trim()}! Nenhum problema detectado. Formulário enviado com sucesso.`;
-      }
-      return false;
-    }
-  </script>
 </body>
 </html>

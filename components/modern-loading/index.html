@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Website Title -->
-  <title>Modern loading</title>
-  <!-- Import CSS Styling -->
+  <title>Modern Ring Spinner Loader</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-  <div class="circle">
-    <p class="count">
-      <span class="percent">50</span>
-      %
-    </p>
-  </div>
+  <main class="loader-stage">
+    <div class="circle" id="circle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="count">
+        <span class="percent" id="percent">0</span>
+        <span class="unit">%</span>
+      </div>
+    </div>
 
-  <!-- Import JavaScript -->
+    <p class="status-text" id="status-text">Carregando recursos...</p>
+
+    <div class="actions">
+      <button type="button" id="btn-toggle" class="btn">Pausar</button>
+      <button type="button" id="btn-restart" class="btn btn-primary">Reiniciar</button>
+    </div>
+  </main>
+
   <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,67 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap");
+
 * {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: black;
+body {
+  font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0c1f1a 0%, #050708 75%);
+  overflow: hidden;
 }
 
-.texts{
-    position: relative;
-    height: 40px;
-    line-height: 40px;
-    color: rgb(7, 207, 114);
-    font-size: 48px;
-    font-weight: 800;
-    text-transform: uppercase;
-    overflow: hidden;
+.stage {
+  padding: 2rem;
 }
 
-.texts:nth-child(odd){
-    transform: skew(60deg, -30deg);
+.content {
+  transform: translate(-20px, -18px);
 }
 
-.texts:nth-child(even){
-    transform: skew(0, -30deg) scaleY(1.5);
+.texts {
+  position: relative;
+  height: 44px;
+  line-height: 44px;
+  color: #10f59b;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-shadow: 0 0 20px rgba(16, 245, 155, 0.35);
 }
 
-.texts:nth-child(1){
-    left: -50px;
+.texts:nth-child(odd) {
+  transform: skew(60deg, -30deg);
+  color: #34d399;
 }
 
-.texts:nth-child(2){
-    top: 10px;
-    left: -15px;
+.texts:nth-child(even) {
+  transform: skew(0deg, -30deg) scaleY(1.5);
+  color: #059669;
 }
 
-.texts:nth-child(3){
-    top: 19px;
-    left: 20px;
+.texts:nth-child(1) { left: -50px; }
+.texts:nth-child(2) { top: 10px; left: -15px; }
+.texts:nth-child(3) { top: 19px; left: 20px; }
+.texts:nth-child(4) { top: 29px; left: 55px; }
+.texts:nth-child(5) { top: 38px; left: 90px; }
+
+.texts p {
+  animation: climbing 1.1s linear infinite;
 }
 
-.texts:nth-child(4){
-    top: 29px;
-    left: 55px;
-}
-
-.texts:nth-child(5){
-    top: 38px;
-    left: 90px;
-}
-
-p{
-    transition: 0.5s ease-in-out;
-    animation: climbing 1s linear infinite;
-}
-
-@keyframes climbing{
-    100%{
-        transform: translate(0, -40px);
-    }
+@keyframes climbing {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-44px);
+  }
 }

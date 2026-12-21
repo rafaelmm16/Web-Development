@@ -1,30 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark-Light-Skeleton-Loading-Animation</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Link to Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark / Light Skeleton Loading</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <button id="toggle" title="button">
-        <i id="icon" class="fas fa-sun"></i> <!-- Initially set to sun icon -->
+  <div class="controls">
+    <button id="reload-btn" class="ctrl-btn" type="button" title="Simular carregamento skeleton">
+      <i class="fas fa-rotate-right" aria-hidden="true"></i>
+      <span>Simular Loading</span>
     </button>
-    <div class="card">
-        <div class="card-image loading">
-            <img src="../assets/images/background.jpg" alt="" srcset="">
-        </div>
-        <a href="#" class="card-header loading"> Card Title Here </a>
-        <p class="card-info loading">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus
-            numquam deleniti ducimus aliquid minus, illum eaque esse harum nulla
-            tempora rerum consectetur adipisci necessitatibus commodi unde!
-            Reiciendis voluptatibus beatae tempore?
-        </p>
-    </div>
+    <button id="toggle" class="ctrl-btn icon-only" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+      <i id="icon" class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
 
-    <script src="script.js"></script>
+  <article class="card">
+    <div class="card-image loading">
+      <img
+        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+        alt="Arte abstrata fluida em tons modernos"
+        onerror="this.style.display='none'; this.parentElement.classList.add('fallback-art');"
+      >
+    </div>
+    <div class="card-meta loading">UI Component · Skeleton</div>
+    <h1 class="card-header loading">Skeleton Loading Dinâmico</h1>
+    <p class="card-info loading">
+      Componente responsivo com transição suave entre o estado de carregamento shimmer e o conteúdo real, com suporte persistente a tema claro e escuro.
+    </p>
+  </article>
+
+  <script src="script.js"></script>
 </body>
 </html>

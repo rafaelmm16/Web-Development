@@ -1,35 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Web</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth — Modern Neon Card</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-    <div class="wrapper">
-        <form action="" class="form">
-            <h1 class="title">Inicio</h1>
-            <div class="inp">
-                <input type="text" name="" id="" class="input" placeholder="Usuario">
-                <i class="fa-solid fa-user"></i>
-            </div>
-            <div class="inp">
-                <input type="password" name="" id="" class="input" placeholder="Senha">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <button class="submit">Iniciar Sesion</button>
-            <p class="footer">Não tem conta?<a href="#" class="link"> Registre aqui</a></p>
-        </form>
-        <div></div>
-        <div class="banner">
-            <h1 class="wel_text">BEM VINDO<br /></h1>
-            <p class="para"> Obrigado pelo suporte <br /> :) <br />login</p>
-        </div>
-    </div>
-</body>
+  <div class="wrapper">
+    <form class="form" id="neon-login-form">
+      <h1 class="title">Entrar</h1>
 
+      <div class="inp">
+        <input type="text" name="username" id="username" class="input" placeholder="Usuário" autocomplete="username" required>
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+      </div>
+
+      <div class="inp">
+        <input type="password" name="password" id="password" class="input" placeholder="Senha" autocomplete="current-password" required>
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      </div>
+
+      <button type="submit" class="submit">Iniciar Sessão</button>
+      <p class="feedback" id="neon-feedback" role="status" aria-live="polite"></p>
+      <p class="footer">Não tem conta? <a href="#registro" class="link" id="register-trigger">Registre-se aqui</a></p>
+    </form>
+
+    <div class="banner">
+      <h2 class="wel_text">BEM-VINDO<br>DE VOLTA</h2>
+      <p class="para">Acesse seu painel com segurança e continue de onde parou.</p>
+    </div>
+  </div>
+
+  <script>
+    const fb = document.getElementById("neon-feedback");
+    document.getElementById("neon-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      fb.textContent = `Acesso autorizado para ${user}!`;
+    });
+    document.getElementById("register-trigger").addEventListener("click", (e) => {
+      e.preventDefault();
+      fb.textContent = "Fluxo de novo cadastro selecionado.";
+    });
+  </script>
+</body>
 </html>
