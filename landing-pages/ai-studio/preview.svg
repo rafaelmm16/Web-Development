@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="20%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#07080d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="85%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#07080d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#07080d"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+
+  <!-- Header bar -->
+  <rect x="48" y="34" width="704" height="44" rx="12" fill="#0f1119" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="76" cy="56" r="7" fill="#10b981"/>
+  <rect x="94" y="51" width="90" height="10" rx="5" fill="#f4f4f6" fill-opacity="0.9"/>
+  <rect x="646" y="45" width="88" height="22" rx="8" fill="#10b981"/>
+
+  <!-- Hero badge & title -->
+  <rect x="300" y="110" width="200" height="24" rx="12" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.4"/>
+  <rect x="170" y="152" width="460" height="26" rx="8" fill="#f4f4f6"/>
+  <rect x="230" y="188" width="340" height="26" rx="8" fill="url(#accent)"/>
+  <rect x="240" y="232" width="320" height="10" rx="5" fill="#9ca3af" fill-opacity="0.6"/>
+
+  <!-- Bento cards -->
+  <rect x="48" y="278" width="342" height="136" rx="14" fill="#0f1119" stroke="#10b981" stroke-opacity="0.35"/>
+  <rect x="70" y="302" width="90" height="10" rx="5" fill="#a78bfa"/>
+  <rect x="70" y="324" width="180" height="14" rx="6" fill="#f4f4f6"/>
+  <rect x="70" y="358" width="84" height="28" rx="8" fill="#151824" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="168" y="358" width="96" height="28" rx="8" fill="#151824" stroke="#10b981" stroke-opacity="0.55"/>
+  <rect x="278" y="358" width="84" height="28" rx="8" fill="#151824" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <rect x="410" y="278" width="160" height="136" rx="14" fill="#0f1119" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="430" y="302" width="60" height="10" rx="5" fill="#34d399"/>
+  <rect x="430" y="324" width="110" height="14" rx="6" fill="#f4f4f6"/>
+  <rect x="430" y="350" width="95" height="9" rx="4" fill="#9ca3af" fill-opacity="0.5"/>
+
+  <rect x="590" y="278" width="162" height="136" rx="14" fill="#0f1119" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="610" y="302" width="68" height="10" rx="5" fill="#a78bfa"/>
+  <rect x="610" y="324" width="112" height="14" rx="6" fill="#f4f4f6"/>
+  <rect x="610" y="350" width="90" height="9" rx="4" fill="#9ca3af" fill-opacity="0.5"/>
+</svg>

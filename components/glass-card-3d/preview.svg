@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- 3D tilted card silhouette -->
+  <g transform="translate(175, 92) skewY(-3)">
+    <rect x="0" y="0" width="450" height="276" rx="24" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+    <ellipse cx="140" cy="80" rx="180" ry="95" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="34" y="34" width="54" height="38" rx="8" fill="url(#chipGrad)"/>
+    <rect x="310" y="42" width="106" height="12" rx="6" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="34" y="132" width="330" height="18" rx="6" fill="#ffffff" fill-opacity="0.92"/>
+    <rect x="34" y="216" width="140" height="12" rx="6" fill="#ffffff" fill-opacity="0.85"/>
+    <rect x="210" y="216" width="58" height="12" rx="6" fill="#ffffff" fill-opacity="0.75"/>
+    <circle cx="386" cy="218" r="18" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="406" cy="218" r="18" fill="#facc15" fill-opacity="0.85"/>
+  </g>
+</svg>

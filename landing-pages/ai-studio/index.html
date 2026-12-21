@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aether Studio — Plataforma de automação criativa e fluxos de trabalho assistidos por IA para times digitais.">
+  <title>Aether Studio — Fluxos Criativos com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-glyph" aria-hidden="true">✦</span>
+        <span>Aether<span class="brand-dim">Studio</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#simulacao">Demonstração</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../../index.html" class="btn-ghost">← Catálogo</a>
+        <a href="#acesso" class="btn-primary">Começar grátis</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container" id="topo">
+      <div class="hero-pill">
+        <span class="pill-dot"></span>
+        <span>Aether Engine 3.0 · Disponível agora</span>
+      </div>
+      <h1 class="hero-title">
+        Transforme ideias em <span class="gradient-text">fluxos automatizados</span> em segundos.
+      </h1>
+      <p class="hero-sub">
+        Orquestre prompts, design tokens, revisões de código e deploys em um estúdio unificado — com velocidade de ponta e controle total do seu time.
+      </p>
+      <div class="hero-cta">
+        <a href="#simulacao" class="btn-primary btn-lg">Testar simulação ao vivo</a>
+        <a href="#recursos" class="btn-outline btn-lg">Explorar recursos</a>
+      </div>
+
+      <div class="hero-proof">
+        <div><strong>42k+</strong><span>times ativos</span></div>
+        <div><strong>120ms</strong><span>latência média</span></div>
+        <div><strong>99.99%</strong><span>uptime global</span></div>
+      </div>
+    </section>
+
+    <!-- Bento Grid de Recursos -->
+    <section class="section container" id="recursos">
+      <div class="section-head">
+        <span class="eyebrow">Arquitetura Bento</span>
+        <h2>Tudo o que seu time precisa em um só workspace</h2>
+        <p>Construído para reduzir atrito entre design, engenharia e produto.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide">
+          <span class="card-tag">01 · Orquestração</span>
+          <h3>Pipelines Visuais sem Código</h3>
+          <p>Conecte gatilhos do GitHub, Figma e Slack em fluxos encadeados com versionamento automático e rollback em um clique.</p>
+          <div class="mini-flow" aria-hidden="true">
+            <span class="node">Figma Update</span>
+            <span class="arrow">→</span>
+            <span class="node active">Sync Tokens</span>
+            <span class="arrow">→</span>
+            <span class="node">Deploy Preview</span>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="card-tag">02 · Velocidade</span>
+          <h3>Execução na Edge</h3>
+          <p>Servidores distribuídos em 35 regiões garantem respostas abaixo de 120ms em qualquer lugar.</p>
+        </article>
+
+        <article class="bento-card">
+          <span class="card-tag">03 · Segurança</span>
+          <h3>SOC2 &amp; SSO Nativo</h3>
+          <p>Criptografia ponta a ponta, logs de auditoria completos e permissões granulares por squad.</p>
+        </article>
+
+        <article class="bento-card bento-wide">
+          <span class="card-tag">04 · Observabilidade</span>
+          <h3>Métricas em Tempo Real</h3>
+          <p>Acompanhe custo por execução, taxa de sucesso e tempo de resposta com alertas inteligentes antes que gargalos afetem usuários.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Demonstração Interativa -->
+    <section class="section container" id="simulacao">
+      <div class="section-head">
+        <span class="eyebrow">Playground Interativo</span>
+        <h2>Simule um fluxo agora mesmo</h2>
+        <p>Escolha um template abaixo e veja o pipeline Aether gerar a especificação em tempo real.</p>
+      </div>
+
+      <div class="playground-shell">
+        <div class="playground-tabs" role="tablist">
+          <button type="button" class="pg-tab active" data-preset="landing">Landing Page</button>
+          <button type="button" class="pg-tab" data-preset="api">API REST</button>
+          <button type="button" class="pg-tab" data-preset="design">Design System</button>
+        </div>
+
+        <div class="playground-body">
+          <div class="pg-input-row">
+            <input type="text" id="pg-prompt" value="Gerar hero responsivo + tabela de preços com toggle anual" aria-label="Descreva o fluxo">
+            <button type="button" id="pg-run" class="btn-primary">Executar ✦</button>
+          </div>
+          <pre class="pg-output" id="pg-output"><code>// Clique em "Executar ✦" para simular o pipeline Aether</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="section container" id="planos">
+      <div class="section-head">
+        <span class="eyebrow">Preços Transparentes</span>
+        <h2>Escale sem surpresas na fatura</h2>
+        <div class="billing-switch" role="group" aria-label="Período de cobrança">
+          <button type="button" class="bill-btn active" data-billing="monthly">Mensal</button>
+          <button type="button" class="bill-btn" data-billing="yearly">Anual <span class="save-badge">-25%</span></button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <p class="price-desc">Para projetos pessoais e protótipos.</p>
+          <div class="price-val">R$ <span>0</span><small>/mês</small></div>
+          <ul>
+            <li>✓ 1.000 execuções/mês</li>
+            <li>✓ 3 pipelines ativos</li>
+            <li>✓ Suporte da comunidade</li>
+          </ul>
+          <a href="#acesso" class="btn-outline full">Começar grátis</a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="popular-pill">Mais escolhido</span>
+          <h3>Pro Studio</h3>
+          <p class="price-desc">Para times de produto e engenharia.</p>
+          <div class="price-val">R$ <span class="dyn-price" data-monthly="129" data-yearly="97">129</span><small>/mês</small></div>
+          <ul>
+            <li>✓ 100.000 execuções/mês</li>
+            <li>✓ Pipelines ilimitados + Rollback</li>
+            <li>✓ Integração GitHub, Figma e Slack</li>
+            <li>✓ Suporte prioritário 24/7</li>
+          </ul>
+          <a href="#acesso" class="btn-primary full">Assinar Pro Studio</a>
+        </article>
+
+        <article class="price-card">
+          <h3>Enterprise</h3>
+          <p class="price-desc">Para operações corporativas críticas.</p>
+          <div class="price-val">R$ <span class="dyn-price" data-monthly="449" data-yearly="339">449</span><small>/mês</small></div>
+          <ul>
+            <li>✓ Execuções ilimitadas + SLA 99.99%</li>
+            <li>✓ SSO SAML, auditoria e VPC dedicada</li>
+            <li>✓ Gerente de conta técnico</li>
+          </ul>
+          <a href="#acesso" class="btn-outline full">Falar com vendas</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" id="faq">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas Frequentes</span>
+        <h2>Perguntas rápidas</h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Preciso de cartão de crédito para testar o plano Starter?</summary>
+          <p>Não. Você cria sua conta gratuitamente em menos de 1 minuto e já recebe 1.000 execuções mensais sem precisar cadastrar cartão.</p>
+        </details>
+        <details>
+          <summary>Posso cancelar ou trocar de plano a qualquer momento?</summary>
+          <p>Sim. A mudança de plano é imediata e proporcional, sem multas ou contratos de fidelidade.</p>
+        </details>
+        <details>
+          <summary>Como funciona a integração com meus repositórios?</summary>
+          <p>Basta conectar sua conta GitHub via OAuth. O Aether cria previews isolados por Pull Request automaticamente.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA / Waitlist -->
+    <section class="section container" id="acesso">
+      <div class="cta-box">
+        <h2>Pronto para acelerar seu próximo lançamento?</h2>
+        <p>Receba acesso instantâneo ao ambiente Aether Studio com templates prontos.</p>
+        <form id="waitlist-form" class="waitlist-form">
+          <input type="email" id="waitlist-email" required placeholder="seu@email.com" aria-label="Seu e-mail">
+          <button type="submit" class="btn-primary">Solicitar acesso</button>
+        </form>
+        <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>✦ Aether Studio &copy; 2026</span>
+      <a href="../../index.html">← Voltar ao Portfólio Web-Development</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

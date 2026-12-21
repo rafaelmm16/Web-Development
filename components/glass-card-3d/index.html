@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Componente interativo de cartão 3D em glassmorphism com inclinação sensível ao cursor, reflexo especular e verso animado.">
+  <title>3D Interactive Glass Card — Componente UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <header class="stage-head">
+      <a href="../../index.html" class="back-pill">← Catálogo</a>
+      <span class="hint">Mova o cursor sobre o cartão ou clique para virar</span>
+    </header>
+
+    <!-- Cena 3D -->
+    <div class="card-scene" id="card-scene">
+      <div class="card-3d theme-indigo" id="card-3d" tabindex="0" role="button" aria-label="Cartão interativo 3D. Clique ou pressione Enter para virar.">
+        <!-- Frente -->
+        <div class="card-face card-front">
+          <div class="card-glare" id="card-glare"></div>
+
+          <div class="card-top">
+            <div class="chip" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="card-brand">AETHER BLACK</span>
+          </div>
+
+          <div class="card-number" id="display-number">4532 &nbsp;8910 &nbsp;4421 &nbsp;9087</div>
+
+          <div class="card-bottom">
+            <div>
+              <span class="meta-label">Titular</span>
+              <strong class="meta-value" id="display-holder">RAFAEL MARTINS</strong>
+            </div>
+            <div>
+              <span class="meta-label">Validade</span>
+              <strong class="meta-value" id="display-expiry">09/30</strong>
+            </div>
+            <div class="circles" aria-hidden="true">
+              <span class="c1"></span>
+              <span class="c2"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verso -->
+        <div class="card-face card-back">
+          <div class="mag-stripe"></div>
+          <div class="cvv-row">
+            <div class="signature-strip">Autorizado</div>
+            <div class="cvv-box">
+              <span>CVV</span>
+              <strong id="display-cvv">842</strong>
+            </div>
+          </div>
+          <p class="back-note">
+            Cartão virtual interativo demonstrando CSS 3D Perspective, backdrop-filter e iluminação especular dinâmica.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel de Personalização -->
+    <section class="controls-panel" aria-label="Personalizar cartão">
+      <div class="theme-row">
+        <span class="ctrl-label">Acabamento</span>
+        <div class="swatches" id="swatches">
+          <button type="button" class="swatch active" data-theme="theme-indigo" style="background:linear-gradient(135deg,#6366f1,#38bdf8)" aria-label="Tema Índigo"></button>
+          <button type="button" class="swatch" data-theme="theme-emerald" style="background:linear-gradient(135deg,#10b981,#06b6d4)" aria-label="Tema Esmeralda"></button>
+          <button type="button" class="swatch" data-theme="theme-rose" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)" aria-label="Tema Sunset"></button>
+          <button type="button" class="swatch" data-theme="theme-obsidian" style="background:linear-gradient(135deg,#27272a,#52525b)" aria-label="Tema Obsidian"></button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="input-holder" maxlength="22" placeholder="Nome do titular" value="Rafael Martins" aria-label="Nome do titular">
+        <button type="button" id="btn-flip" class="btn-flip">Virar cartão ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

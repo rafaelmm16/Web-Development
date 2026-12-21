@@ -123,6 +123,19 @@
 
     /* ================= Landing Pages (landing-pages/) ================= */
     {
+      id: "lp-ai-studio",
+      title: "Landing Page — Aether AI Studio",
+      category: "lp",
+      categoryName: "Landing Pages",
+      dotClass: "dot-lp",
+      pathLabel: "landing-pages/ai-studio",
+      image: "landing-pages/ai-studio/preview.svg",
+      desc: "Landing page editorial em tema escuro com Bento Grid, playground de simulação interativa, toggle de planos Mensal/Anual e FAQ.",
+      tags: ["HTML5", "CSS3", "Bento Grid", "JavaScript"],
+      liveUrl: "landing-pages/ai-studio/index.html",
+      githubUrl: `${GITHUB_REPO_BASE}/landing-pages/ai-studio`
+    },
+    {
       id: "lp-modern-gradient",
       title: "Landing Page — SaaS Product",
       category: "lp",
@@ -204,6 +217,19 @@
     },
 
     /* ================= Componentes UI (components/) ================= */
+    {
+      id: "comp-glass-card-3d",
+      title: "3D Interactive Glass Card",
+      category: "components",
+      categoryName: "Componentes",
+      dotClass: "dot-components",
+      pathLabel: "components/glass-card-3d",
+      image: "components/glass-card-3d/preview.svg",
+      desc: "Cartão interativo em glassmorphism com perspectiva 3D sensível ao cursor, reflexo especular dinâmico, verso animado (flip) e troca de acabamentos.",
+      tags: ["CSS 3D", "Glassmorphism", "Pointer API"],
+      liveUrl: "components/glass-card-3d/index.html",
+      githubUrl: `${GITHUB_REPO_BASE}/components/glass-card-3d`
+    },
     {
       id: "comp-dark-light-loading",
       title: "Theme Switcher & Loader",
