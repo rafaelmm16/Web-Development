@@ -1,6 +1,6 @@
 /**
- * Interface interativa do catálogo Web-Development
- * Filtragem, busca, modo Grid/Lista, tema Claro/Escuro, projeto aleatório e modal de pré-visualização ao vivo.
+ * Interface interativa do catálogo Web-Development (Estilo Editorial Uncommon)
+ * Filtragem, busca, scroll horizontal de categorias, carrossel hero, modo Grid/Lista, tema Light/Dark e modal de preview.
  */
 (function () {
   const { categories, projects } = window.PORTFOLIO_CONFIG;
@@ -9,8 +9,30 @@
     category: "all",
     query: "",
     viewMode: localStorage.getItem("wd_view_mode") || "grid",
-    theme: localStorage.getItem("wd_theme") || "dark"
+    theme: localStorage.getItem("wd_theme_v2") || "light",
+    heroSlide: 0
   };
+
+  const heroSlides = [
+    {
+      title: "Explore interfaces criadas com código em ascensão",
+      desc: `Coleção autoral de ${projects.length} projetos front-end: clones de produtos, landing pages, telas de autenticação, componentes 3D e estudos interativos em JavaScript.`,
+      cta: "Explorar Agora",
+      cat: "all"
+    },
+    {
+      title: "Landing pages prontas para converter e encantar",
+      desc: "Layouts modernos com Bento Grid, playgrounds interativos, alternância de planos Mensal/Anual e responsividade nativa sem build.",
+      cta: "Ver Landing Pages",
+      cat: "lp"
+    },
+    {
+      title: "Micro-interações 3D e componentes reutilizáveis",
+      desc: "Cartões em glassmorphism com tilt sensível ao cursor, skeleton loaders dinâmicos e animações em CSS puro prontos para testar.",
+      cta: "Ver Componentes",
+      cat: "components"
+    }
+  ];
 
   const els = {
     filterNav: document.getElementById("filter-nav"),
@@ -27,9 +49,14 @@
     btnViewGrid: document.getElementById("btn-view-grid"),
     btnViewList: document.getElementById("btn-view-list"),
     themeToggle: document.getElementById("theme-toggle"),
-    statTotal: document.getElementById("stat-total"),
-    distBar: document.getElementById("category-distribution-bar"),
     btnRandom: document.getElementById("btn-random-project"),
+    heroTitle: document.getElementById("hero-slide-title"),
+    heroDesc: document.getElementById("hero-slide-desc"),
+    heroPrimaryCta: document.getElementById("hero-primary-cta"),
+    heroNextSlide: document.getElementById("hero-next-slide"),
+    heroDots: document.getElementById("hero-slide-dots"),
+    heroSvgCount: document.getElementById("hero-svg-count"),
+    footerTotal: document.getElementById("stat-total-footer"),
     // Modal
     modal: document.getElementById("preview-modal"),
     modalTitle: document.getElementById("modal-project-title"),
@@ -43,34 +70,26 @@
   };
 
   const icons = {
-    arrowUpRight: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"/></svg>`,
-    code: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11L2.5 8L5.5 5M10.5 5L13.5 8L10.5 11"/></svg>`,
-    eye: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>`,
-    sun: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.5M8 13v1.5M2.8 2.8l1.1 1.1M12.1 12.1l1.1 1.1M1.5 8H3M13 8h1.5M2.8 13.2l1.1-1.1M12.1 3.9l1.1-1.1"/></svg>`,
-    moon: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.8A5.8 5.8 0 016.2 2.5a5.8 5.8 0 107.3 7.3z"/></svg>`
-  };
-
-  const categoryColors = {
-    sites: "var(--cat-sites)",
-    lp: "var(--cat-lp)",
-    login: "var(--cat-login)",
-    components: "var(--cat-components)",
-    js: "var(--cat-js)"
+    arrowUpRight: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"/></svg>`,
+    code: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11L2.5 8L5.5 5M10.5 5L13.5 8L10.5 11"/></svg>`,
+    eye: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>`,
+    sun: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.5M8 13v1.5M2.8 2.8l1.1 1.1M12.1 12.1l1.1 1.1M1.5 8H3M13 8h1.5M2.8 13.2l1.1-1.1M12.1 3.9l1.1-1.1"/></svg>`,
+    moon: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.8A5.8 5.8 0 016.2 2.5a5.8 5.8 0 107.3 7.3z"/></svg>`
   };
 
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("wd_theme", theme);
+    localStorage.setItem("wd_theme_v2", theme);
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#09090b" : "#fafafa");
+      metaTheme.setAttribute("content", theme === "dark" ? "#111112" : "#fafafa");
     }
 
     if (els.themeToggle) {
       const isDark = theme === "dark";
-      els.themeToggle.innerHTML = `${isDark ? icons.sun : icons.moon}<span>${isDark ? "Light" : "Dark"}</span>`;
+      els.themeToggle.innerHTML = `<span class="profile-avatar-dot" aria-hidden="true">${isDark ? icons.sun : icons.moon}</span><span>${isDark ? "Light" : "Dark"}</span>`;
       els.themeToggle.setAttribute("aria-label", isDark ? "Mudar para tema claro" : "Mudar para tema escuro");
     }
   }
@@ -86,20 +105,20 @@
     els.btnViewList.classList.toggle("active", mode === "list");
   }
 
-  function renderDistributionBar() {
-    if (!els.distBar) return;
-    const counts = projects.reduce((acc, p) => {
-      acc[p.category] = (acc[p.category] || 0) + 1;
-      return acc;
-    }, {});
-
-    els.distBar.innerHTML = categories
-      .filter((c) => c.id !== "all")
-      .map((c) => {
-        const pct = ((counts[c.id] || 0) / projects.length) * 100;
-        return `<span class="metric-bar-segment" style="width:${pct.toFixed(1)}%;background:${categoryColors[c.id]}" title="${c.label}: ${counts[c.id] || 0}"></span>`;
-      })
-      .join("");
+  function renderHeroSlide(index) {
+    state.heroSlide = (index + heroSlides.length) % heroSlides.length;
+    const slide = heroSlides[state.heroSlide];
+    if (els.heroTitle) els.heroTitle.textContent = slide.title;
+    if (els.heroDesc) els.heroDesc.textContent = slide.desc;
+    if (els.heroPrimaryCta) {
+      els.heroPrimaryCta.textContent = slide.cta;
+      els.heroPrimaryCta.dataset.targetCat = slide.cat;
+    }
+    if (els.heroDots) {
+      els.heroDots.querySelectorAll(".slide-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === state.heroSlide);
+      });
+    }
   }
 
   function syncFromURL() {
@@ -113,15 +132,20 @@
   function updateURLCategory(cat) {
     try {
       const url = new URL(window.location.href);
-      if (cat === "all") {
-        url.searchParams.delete("category");
-      } else {
-        url.searchParams.set("category", cat);
-      }
+      if (cat === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", cat);
       window.history.replaceState({}, "", url);
     } catch (_) {
       // Ignora em ambientes file:// restritos
     }
+  }
+
+  function updateFilterScrollButtons() {
+    if (!els.filterNav || !els.filterScrollPrev || !els.filterScrollNext) return;
+    const { scrollLeft, scrollWidth, clientWidth } = els.filterNav;
+    const hasOverflow = scrollWidth - clientWidth > 2;
+    els.filterScrollPrev.hidden = !hasOverflow || scrollLeft <= 2;
+    els.filterScrollNext.hidden = !hasOverflow || scrollLeft + clientWidth >= scrollWidth - 2;
   }
 
   function renderCategoryTabs() {
@@ -153,14 +177,6 @@
       .join("");
 
     updateFilterScrollButtons();
-  }
-
-  function updateFilterScrollButtons() {
-    if (!els.filterNav || !els.filterScrollPrev || !els.filterScrollNext) return;
-    const { scrollLeft, scrollWidth, clientWidth } = els.filterNav;
-    const hasOverflow = scrollWidth - clientWidth > 2;
-    els.filterScrollPrev.hidden = !hasOverflow || scrollLeft <= 2;
-    els.filterScrollNext.hidden = !hasOverflow || scrollLeft + clientWidth >= scrollWidth - 2;
   }
 
   function openPreviewModal(projectId) {
@@ -207,8 +223,7 @@
     });
 
     const activeCatObj = categories.find((c) => c.id === state.category);
-    const dirSegment = state.category === "all" ? "~/root/*" : `~/${activeCatObj.label.toLowerCase()}`;
-    els.activePathLabel.textContent = dirSegment;
+    els.activePathLabel.textContent = activeCatObj ? activeCatObj.label : "Todos";
     els.resultsSummary.textContent = `${filtered.length} de ${projects.length} projetos`;
 
     if (filtered.length === 0) {
@@ -222,16 +237,10 @@
     els.projectsContainer.innerHTML = filtered
       .map((item, idx) => {
         const indexNumber = String(idx + 1).padStart(2, "0");
-        const delay = Math.min(idx * 28, 280);
+        const delay = Math.min(idx * 24, 240);
         return `
           <article class="project-item" data-id="${item.id}" style="animation-delay:${delay}ms">
             <div class="card-preview">
-              <div class="preview-chrome">
-                <div class="chrome-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="chrome-path" title="${item.pathLabel}">${item.pathLabel}</span>
-              </div>
               <div class="preview-media">
                 <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" tabindex="-1">
                   <img
@@ -337,7 +346,7 @@
       }
     });
 
-    // Scroll horizontal nas categorias (botões, roda do mouse e resize)
+    // Scroll horizontal nas categorias
     els.filterNav.addEventListener("scroll", updateFilterScrollButtons, { passive: true });
     window.addEventListener("resize", updateFilterScrollButtons);
 
@@ -356,6 +365,28 @@
     if (els.filterScrollNext) {
       els.filterScrollNext.addEventListener("click", () => {
         els.filterNav.scrollBy({ left: 200, behavior: "smooth" });
+      });
+    }
+
+    // Hero Carrossel
+    if (els.heroNextSlide) {
+      els.heroNextSlide.addEventListener("click", () => renderHeroSlide(state.heroSlide + 1));
+    }
+    if (els.heroDots) {
+      els.heroDots.addEventListener("click", (e) => {
+        const dot = e.target.closest(".slide-dot");
+        if (dot) renderHeroSlide(Number(dot.dataset.slide));
+      });
+    }
+    if (els.heroPrimaryCta) {
+      els.heroPrimaryCta.addEventListener("click", () => {
+        const targetCat = els.heroPrimaryCta.dataset.targetCat;
+        if (targetCat && targetCat !== state.category) {
+          state.category = targetCat;
+          updateURLCategory(targetCat);
+          renderCategoryTabs();
+          renderProjects();
+        }
       });
     }
 
@@ -393,11 +424,8 @@
         e.preventDefault();
         els.searchInput.focus();
       } else if (e.key === "Escape" && document.activeElement === els.searchInput) {
-        if (state.query) {
-          els.searchClear.click();
-        } else {
-          els.searchInput.blur();
-        }
+        if (state.query) els.searchClear.click();
+        else els.searchInput.blur();
       }
     });
 
@@ -421,10 +449,15 @@
       });
     }
 
-    // Modal controls
-    if (els.modalClose) {
-      els.modalClose.addEventListener("click", closePreviewModal);
+    const backToTop = document.getElementById("btn-back-to-top");
+    if (backToTop) {
+      backToTop.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
+
+    if (els.modalClose) els.modalClose.addEventListener("click", closePreviewModal);
     if (els.modal) {
       els.modal.addEventListener("click", (e) => {
         if (e.target === els.modal) closePreviewModal();
@@ -440,13 +473,12 @@
   }
 
   function init() {
-    if (els.statTotal) {
-      els.statTotal.textContent = projects.length;
-    }
-    renderDistributionBar();
+    if (els.heroSvgCount) els.heroSvgCount.textContent = projects.length;
+    if (els.footerTotal) els.footerTotal.textContent = `${projects.length} projetos front-end`;
     applyTheme(state.theme);
     applyViewMode(state.viewMode);
     syncFromURL();
+    renderHeroSlide(0);
     renderCategoryTabs();
     renderProjects();
     bindEvents();

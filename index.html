@@ -1,259 +1,734 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio técnico e laboratório de interfaces front-end: recriações de produtos, landing pages, telas de autenticação, micro-interações CSS e estudos em JavaScript.">
-  <meta name="author" content="rafaelmm16">
-  <meta name="theme-color" content="#09090b">
-  <title>rafaelmm16 / Web-Development — Catálogo de Projetos</title>
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio técnico e galeria de interfaces front-end: clones interativos, landing pages, telas de autenticação, componentes 3D e estudos em JavaScript."
+    />
+    <meta name="author" content="rafaelmm16" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>rafaelmm16 / Web-Development</title>
 
-  <!-- Tipografia Moderna & Técnica -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tipografia Geométrica (Inspirada em Roobert) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Arquitetura CSS Modular -->
-  <link rel="stylesheet" href="./assets/css/variables.css">
-  <link rel="stylesheet" href="./assets/css/layout.css">
-  <link rel="stylesheet" href="./assets/css/components.css">
-</head>
-<body>
-
-  <!-- Fundo Ambiental Sutil -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-grid"></div>
-  </div>
-
-  <!-- Cabeçalho Fixo Translúcido -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-group">
-        <a href="./index.html" class="brand-link" id="brand-link" aria-label="Voltar ao início">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 6L2.5 10L6 14M14 6L17.5 10L14 14M11.5 4L8.5 16"/>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-owner">rafaelmm16</span>
-            <span class="brand-slash">/</span>
-            <span class="brand-repo">Web-Development</span>
-          </span>
-        </a>
-        <span class="brand-status" title="Hospedado via GitHub Pages">
-          <span class="status-dot"></span>
-          <span>Live</span>
-        </span>
-      </div>
-
-      <div class="header-actions">
-        <button type="button" class="btn-header" id="theme-toggle" title="Alternar tema claro/escuro">
-          <span>Light</span>
-        </button>
-
-        <a
-          href="https://github.com/rafaelmm16/Web-Development"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-header btn-header-primary"
-          id="github-repo-link"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Editorial -->
-  <section class="hero-section">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="hero-badge">
-          <span class="badge-pulse" aria-hidden="true"></span>
-          <span>Front-End Showcase &amp; UI Lab</span>
-        </div>
-        <h1 class="hero-title">
-          Interfaces modernas, clones interativos e <span class="title-accent">estudos práticos.</span>
-        </h1>
-        <p class="hero-desc">
-          Coleção curada de projetos desenvolvidos com HTML5, CSS3, Tailwind e JavaScript — de recriações de produtos conhecidos e landing pages responsivas até micro-interações e algoritmos executáveis no navegador.
-        </p>
-        <div class="hero-cta-row">
-          <a href="#projects-section" class="btn-cta-primary">
-            <span>Explorar catálogo</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 3.5v9M4 8.5l4 4 4-4"/>
-            </svg>
-          </a>
-          <button type="button" class="btn-cta-secondary" id="btn-random-project">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 4.5h2.5l6 7H14M11.5 2.5l2.5 2-2.5 2M2 11.5h2.5l1.5-1.75M9.5 6.25L10.5 4.5H14M11.5 9.5l2.5 2-2.5 2"/>
-            </svg>
-            <span>Projeto aleatório</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Painel Bento de Métricas -->
-      <aside class="hero-metrics" aria-label="Resumo do repositório">
-        <div class="metric-card metric-card-featured">
-          <span class="metric-label">Total no Catálogo</span>
-          <div class="metric-value-row">
-            <strong class="metric-number" id="stat-total">22</strong>
-            <span class="metric-unit">projetos ativos</span>
-          </div>
-          <div class="metric-bar" id="category-distribution-bar" aria-hidden="true"></div>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">Módulos</span>
-          <strong class="metric-number-sm">05</strong>
-          <span class="metric-sub">Categorias organizadas</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">Stack</span>
-          <strong class="metric-number-sm">Zero-Build</strong>
-          <span class="metric-sub">HTML · CSS · JS puro</span>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Barra de Controle Fixa -->
-  <section class="toolbar-section" id="projects-section" aria-label="Filtros e busca de projetos">
-    <div class="container toolbar-layout">
-      <!-- Abas de Categoria com Scroll Horizontal (Geradas via JS) -->
-      <div class="filter-scroll-wrap" id="filter-scroll-wrap">
-        <button type="button" class="filter-scroll-btn prev" id="filter-scroll-prev" aria-label="Rolar categorias para a esquerda" hidden>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
-        </button>
-        <nav class="filter-nav" id="filter-nav" aria-label="Categorias de projetos"></nav>
-        <button type="button" class="filter-scroll-btn next" id="filter-scroll-next" aria-label="Rolar categorias para a direita" hidden>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
-        </button>
-      </div>
-
-      <!-- Busca + Alternador de Visualização -->
-      <div class="toolbar-controls">
-        <div class="search-field">
-          <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5"/>
-            <path d="M10.5 10.5L14 14" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="Buscar projeto, stack ou pasta..."
-            autocomplete="off"
-            aria-label="Filtrar projetos"
+    <!-- Arquitetura CSS Modular -->
+    <link rel="stylesheet" href="./assets/css/variables.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/components.css" />
+  </head>
+  <body id="top">
+    <!-- Cabeçalho em Dois Níveis (Estilo Uncommon) -->
+    <header class="site-header">
+      <!-- Nível 1: Marca + Busca Central em Pílula + Ações -->
+      <div class="header-top-bar">
+        <div class="container header-inner">
+          <a
+            href="./index.html"
+            class="brand-link"
+            id="brand-link"
+            aria-label="Voltar ao início"
           >
-          <kbd class="search-kbd" id="search-kbd" title="Pressione / para pesquisar">/</kbd>
-          <button type="button" id="search-clear" class="search-clear-btn" title="Limpar filtro" aria-label="Limpar busca">ESC</button>
-        </div>
+            <span class="brand-mark" aria-hidden="true">W</span>
+            <span class="brand-wordmark">WEB·DEV</span>
+          </a>
 
-        <div class="view-switcher" role="group" aria-label="Modo de visualização">
-          <button type="button" class="view-btn active" id="btn-view-grid" title="Visualização em grade" aria-label="Visualização em grade">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="2" y="2" width="5" height="5" rx="1.2"/>
-              <rect x="9" y="2" width="5" height="5" rx="1.2"/>
-              <rect x="2" y="9" width="5" height="5" rx="1.2"/>
-              <rect x="9" y="9" width="5" height="5" rx="1.2"/>
+          <!-- Busca Central em Pílula -->
+          <div class="search-field header-search">
+            <svg
+              class="search-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar coleções, stacks ou pastas..."
+              autocomplete="off"
+              aria-label="Filtrar projetos"
+            />
+            <kbd
+              class="search-kbd"
+              id="search-kbd"
+              title="Pressione / para pesquisar"
+              >/</kbd
+            >
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear-btn"
+              title="Limpar filtro"
+              aria-label="Limpar busca"
+            >
+              ESC
+            </button>
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              class="profile-pill"
+              id="theme-toggle"
+              title="Alternar tema claro/escuro"
+            >
+              <span class="profile-avatar-dot" aria-hidden="true"></span>
+              <span id="theme-text">Dark</span>
+            </button>
+
+            <a
+              href="https://github.com/rafaelmm16/Web-Development"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-bag-btn"
+              id="github-repo-link"
+              title="Repositório no GitHub"
+              aria-label="Abrir repositório no GitHub"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nível 2: Navegação de Categorias em ALL-CAPS com Scroll Horizontal -->
+      <div class="header-nav-bar" id="projects-section">
+        <div class="container nav-bar-inner">
+          <div class="filter-scroll-wrap" id="filter-scroll-wrap">
+            <button
+              type="button"
+              class="filter-scroll-btn prev"
+              id="filter-scroll-prev"
+              aria-label="Rolar categorias para a esquerda"
+              hidden
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 3.5L5.5 8 10 12.5" />
+              </svg>
+            </button>
+            <nav
+              class="filter-nav"
+              id="filter-nav"
+              aria-label="Categorias de projetos"
+            ></nav>
+            <button
+              type="button"
+              class="filter-scroll-btn next"
+              id="filter-scroll-next"
+              aria-label="Rolar categorias para a direita"
+              hidden
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 3.5L10.5 8 6 12.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section (Estilo Uncommon: Card Branco + Palco Vetorial Flat 50/50) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="uncommon-hero-frame">
+          <!-- Metade Esquerda: Card Branco Limpo -->
+          <div class="hero-card-left">
+            <h1 class="hero-title" id="hero-slide-title">
+              Explore interfaces criadas com código em ascensão
+            </h1>
+            <p class="hero-desc" id="hero-slide-desc">
+              Coleção autoral de 24 projetos front-end: clones de produtos,
+              landing pages, telas de autenticação, componentes 3D e estudos
+              interativos em JavaScript.
+            </p>
+            <div class="hero-cta-row">
+              <a
+                href="#catalog-grid"
+                class="btn-cta-primary"
+                id="hero-primary-cta"
+                >Explorar Agora</a
+              >
+              <button
+                type="button"
+                class="btn-cta-secondary"
+                id="btn-random-project"
+              >
+                Projeto Aleatório
+              </button>
+            </div>
+            <div
+              class="hero-slide-dots"
+              id="hero-slide-dots"
+              aria-label="Slides em destaque"
+            >
+              <button
+                type="button"
+                class="slide-dot active"
+                data-slide="0"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                class="slide-dot"
+                data-slide="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                class="slide-dot"
+                data-slide="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+          </div>
+
+          <!-- Metade Direita: Ilustração Editorial Flat-Vector (Cores Uncommon) -->
+          <div class="hero-stage-right" aria-hidden="true">
+            <!-- Padrão orgânico sutil de fundo -->
+            <svg
+              class="stage-pattern"
+              viewBox="0 0 600 460"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M35 80 C90 25, 175 110, 230 55 C285 0, 360 95, 425 45 C490 -5, 555 80, 590 40"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M15 210 C80 155, 145 265, 225 195 C305 125, 375 255, 465 185 C530 135, 575 210, 600 180"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M40 365 C120 315, 195 415, 285 350 C375 285, 455 395, 565 340"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="95"
+                cy="125"
+                r="24"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle
+                cx="515"
+                cy="115"
+                r="32"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <rect
+                x="460"
+                y="340"
+                width="54"
+                height="54"
+                rx="14"
+                transform="rotate(14 460 340)"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+
+            <!-- Ilustração Editorial Flat-Vector Principal -->
+            <svg
+              class="stage-illustration"
+              id="hero-illustration"
+              viewBox="0 0 460 380"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Sombra no chão -->
+              <ellipse
+                cx="235"
+                cy="340"
+                rx="135"
+                ry="18"
+                fill="#130704"
+                fill-opacity="0.08"
+              />
+
+              <!-- Moldura / Tela Flutuante atrás -->
+              <rect
+                x="74"
+                y="48"
+                width="230"
+                height="162"
+                rx="22"
+                fill="#FCF6EC"
+                stroke="#130704"
+                stroke-width="3.2"
+              />
+              <circle
+                cx="102"
+                cy="74"
+                r="6"
+                fill="#FF8700"
+                stroke="#130704"
+                stroke-width="2"
+              />
+              <circle
+                cx="122"
+                cy="74"
+                r="6"
+                fill="#73F588"
+                stroke="#130704"
+                stroke-width="2"
+              />
+              <circle
+                cx="142"
+                cy="74"
+                r="6"
+                fill="#5739FF"
+                stroke="#130704"
+                stroke-width="2"
+              />
+              <rect
+                x="98"
+                y="98"
+                width="110"
+                height="16"
+                rx="8"
+                fill="#130704"
+              />
+              <rect
+                x="98"
+                y="124"
+                width="176"
+                height="12"
+                rx="6"
+                fill="#FFC8A4"
+                stroke="#130704"
+                stroke-width="2"
+              />
+              <rect
+                x="98"
+                y="148"
+                width="96"
+                height="36"
+                rx="10"
+                fill="#73F588"
+                stroke="#130704"
+                stroke-width="2.5"
+              />
+              <rect
+                x="206"
+                y="148"
+                width="68"
+                height="36"
+                rx="10"
+                fill="#5739FF"
+                stroke="#130704"
+                stroke-width="2.5"
+              />
+
+              <!-- Personagem Editorial Estilizado (Flat Pop Art) -->
+              <!-- Pernas Indigo (#5739FF) -->
+              <path
+                d="M250 228 L224 316 L248 318 L272 246 L296 318 L322 314 L292 224 Z"
+                fill="#5739FF"
+                stroke="#130704"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+              />
+              <!-- Tênis Laranja (#FF8700) -->
+              <path
+                d="M214 315 C212 328, 228 334, 250 332 L252 316 Z"
+                fill="#FF8700"
+                stroke="#130704"
+                stroke-width="3"
+              />
+              <path
+                d="M294 316 L326 313 C338 316, 344 328, 332 333 L296 333 Z"
+                fill="#FF8700"
+                stroke="#130704"
+                stroke-width="3"
+              />
+
+              <!-- Casaco Mint Green (#73F588) com onda laranja -->
+              <path
+                d="M236 142 C242 122, 294 120, 304 146 L316 232 L236 232 Z"
+                fill="#73F588"
+                stroke="#130704"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M242 178 C258 166, 274 190, 290 176 C298 168, 305 174, 310 178"
+                stroke="#FF8700"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Braço estendido apontando para a interface -->
+              <path
+                d="M242 152 C206 164, 180 150, 162 162 C154 167, 158 180, 170 179 C194 176, 214 186, 244 176"
+                fill="#73F588"
+                stroke="#130704"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Mão Peach (#FFC8A4) -->
+              <circle
+                cx="155"
+                cy="171"
+                r="10"
+                fill="#FFC8A4"
+                stroke="#130704"
+                stroke-width="2.8"
+              />
+
+              <!-- Braço direito segurando badge -->
+              <path
+                d="M302 150 C334 156, 354 182, 344 202 C338 212, 324 208, 322 196 C320 184, 312 176, 300 174"
+                fill="#73F588"
+                stroke="#130704"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="338"
+                cy="206"
+                r="10"
+                fill="#FFC8A4"
+                stroke="#130704"
+                stroke-width="2.8"
+              />
+
+              <!-- Cabeça & Cabelo Laranja -->
+              <circle
+                cx="272"
+                cy="100"
+                r="24"
+                fill="#FFC8A4"
+                stroke="#130704"
+                stroke-width="3.2"
+              />
+              <path
+                d="M248 96 C248 72, 294 64, 300 92 C288 84, 266 86, 248 96 Z"
+                fill="#FF8700"
+                stroke="#130704"
+                stroke-width="3"
+              />
+              <circle cx="264" cy="100" r="2.6" fill="#130704" />
+              <circle cx="280" cy="100" r="2.6" fill="#130704" />
+              <path
+                d="M266 110 C270 114, 276 114, 280 110"
+                stroke="#130704"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Selo Flutuante de Projetos -->
+              <rect
+                x="330"
+                y="76"
+                width="84"
+                height="58"
+                rx="16"
+                fill="#FFFFFF"
+                stroke="#130704"
+                stroke-width="2.8"
+              />
+              <text
+                x="372"
+                y="106"
+                text-anchor="middle"
+                font-family="Plus Jakarta Sans, sans-serif"
+                font-weight="800"
+                font-size="22"
+                fill="#130704"
+                id="hero-svg-count"
+              >
+                24
+              </text>
+              <text
+                x="372"
+                y="122"
+                text-anchor="middle"
+                font-family="DM Sans, sans-serif"
+                font-weight="700"
+                font-size="9"
+                fill="#7A7A7A"
+                letter-spacing="0.08em"
+              >
+                PROJETOS
+              </text>
+            </svg>
+          </div>
+
+          <!-- Botão Circular Branco de Carrossel na Borda Direita -->
+          <button
+            type="button"
+            class="hero-carousel-next"
+            id="hero-next-slide"
+            aria-label="Próximo destaque"
+            title="Próximo destaque"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 3.5L10.5 8 6 12.5" />
             </svg>
           </button>
-          <button type="button" class="view-btn" id="btn-view-list" title="Visualização em lista compacta" aria-label="Visualização em lista">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-              <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área Principal de Listagem -->
+    <main class="workspace-main" id="catalog-grid">
+      <div class="container">
+        <div class="toolbar-meta">
+          <div class="meta-left">
+            <span class="meta-path" id="active-path-label">TODOS</span>
+            <span class="meta-count" id="results-summary"
+              >24 de 24 projetos</span
+            >
+          </div>
+
+          <div
+            class="view-switcher"
+            role="group"
+            aria-label="Modo de visualização"
+          >
+            <button
+              type="button"
+              class="view-btn active"
+              id="btn-view-grid"
+              title="Visualização em grade"
+              aria-label="Visualização em grade"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <rect x="2" y="2" width="5" height="5" rx="1.2" />
+                <rect x="9" y="2" width="5" height="5" rx="1.2" />
+                <rect x="2" y="9" width="5" height="5" rx="1.2" />
+                <rect x="9" y="9" width="5" height="5" rx="1.2" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              id="btn-view-list"
+              title="Visualização em lista compacta"
+              aria-label="Visualização em lista"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              >
+                <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Container de Projetos -->
+        <div class="projects-container view-grid" id="projects-container">
+          <noscript
+            >Ative o JavaScript para carregar o índice interativo de
+            projetos.</noscript
+          >
+        </div>
+
+        <!-- Estado Vazio -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4M8.5 11h5" stroke-linecap="round" />
             </svg>
+          </div>
+          <h2 class="empty-title">Nenhum projeto encontrado</h2>
+          <p class="empty-desc">
+            Não há resultados para o filtro atual. Tente outro termo ou limpe os
+            filtros.
+          </p>
+          <button type="button" class="btn-reset" id="btn-reset-filters">
+            Mostrar todos os projetos
           </button>
         </div>
       </div>
+    </main>
+
+    <!-- Modal de Pré-visualização Rápida -->
+    <div
+      class="preview-modal-backdrop"
+      id="preview-modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-project-title"
+    >
+      <div class="preview-modal-shell">
+        <div class="preview-modal-bar">
+          <div class="modal-title-group">
+            <span class="cat-dot" id="modal-cat-dot"></span>
+            <strong id="modal-project-title">Preview do Projeto</strong>
+            <span class="modal-path-pill" id="modal-project-path"></span>
+          </div>
+
+          <div
+            class="modal-viewport-controls"
+            role="group"
+            aria-label="Tamanho da tela"
+          >
+            <button
+              type="button"
+              class="vp-btn active"
+              data-viewport="desktop"
+              title="Desktop (100%)"
+            >
+              Desktop
+            </button>
+            <button
+              type="button"
+              class="vp-btn"
+              data-viewport="tablet"
+              title="Tablet (768px)"
+            >
+              Tablet
+            </button>
+            <button
+              type="button"
+              class="vp-btn"
+              data-viewport="mobile"
+              title="Mobile (390px)"
+            >
+              Mobile
+            </button>
+          </div>
+
+          <div class="modal-actions">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-action-btn"
+              id="modal-github-link"
+              >Código</a
+            >
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="modal-action-btn modal-action-primary"
+              id="modal-open-link"
+              >Abrir nova aba ↗</a
+            >
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="modal-close-btn"
+              aria-label="Fechar pré-visualização"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="preview-modal-stage">
+          <div
+            class="preview-iframe-wrapper vp-desktop"
+            id="modal-iframe-wrapper"
+          >
+            <iframe
+              id="modal-iframe"
+              title="Pré-visualização interativa do projeto"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <!-- Área Principal de Listagem -->
-  <main class="workspace-main">
-    <div class="container">
-      <div class="toolbar-meta">
-        <span class="meta-path" id="active-path-label">~/root/*</span>
-        <span class="meta-count" id="results-summary">22 de 22 projetos</span>
-      </div>
-
-      <!-- Container de Projetos -->
-      <div class="projects-container view-grid" id="projects-container">
-        <noscript>Ative o JavaScript para carregar o índice interativo de projetos.</noscript>
-      </div>
-
-      <!-- Estado Vazio -->
-      <div class="empty-state" id="empty-state">
-        <div class="empty-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-4-4M8.5 11h5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h2 class="empty-title">Nenhum projeto encontrado</h2>
-        <p class="empty-desc">Não há resultados para o filtro atual. Tente outro termo ou limpe os filtros.</p>
-        <button type="button" class="btn-reset" id="btn-reset-filters">Mostrar todos os projetos</button>
-      </div>
-    </div>
-  </main>
-
-  <!-- Modal de Pré-visualização Rápida (Interactive Live Preview) -->
-  <div class="preview-modal-backdrop" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-    <div class="preview-modal-shell">
-      <div class="preview-modal-bar">
-        <div class="modal-title-group">
-          <span class="cat-dot" id="modal-cat-dot"></span>
-          <strong id="modal-project-title">Preview do Projeto</strong>
-          <span class="modal-path-pill" id="modal-project-path"></span>
-        </div>
-
-        <div class="modal-viewport-controls" role="group" aria-label="Tamanho da tela">
-          <button type="button" class="vp-btn active" data-viewport="desktop" title="Desktop (100%)">Desktop</button>
-          <button type="button" class="vp-btn" data-viewport="tablet" title="Tablet (768px)">Tablet</button>
-          <button type="button" class="vp-btn" data-viewport="mobile" title="Mobile (390px)">Mobile</button>
-        </div>
-
-        <div class="modal-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn" id="modal-github-link">Código</a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn modal-action-primary" id="modal-open-link">Abrir nova aba ↗</a>
-          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Fechar pré-visualização">✕</button>
+    <!-- Rodapé em Barra Grafite Arredondada (Assinatura Uncommon) -->
+    <footer class="site-footer-wrap">
+      <div class="container">
+        <div class="site-footer">
+          <div class="footer-brand">
+            <strong>Web-Development</strong>
+            <span class="footer-sep">&middot;</span>
+            <span class="footer-note" id="stat-total-footer"
+              >24 projetos front-end</span
+            >
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a
+              href="https://github.com/rafaelmm16/Web-Development"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Repositório</a
+            >
+            <a
+              href="https://github.com/rafaelmm16"
+              target="_blank"
+              rel="noopener noreferrer"
+              >rafaelmm16</a
+            >
+            <a href="#top" id="btn-back-to-top">Topo ↑</a>
+          </nav>
         </div>
       </div>
+    </footer>
 
-      <div class="preview-modal-stage">
-        <div class="preview-iframe-wrapper vp-desktop" id="modal-iframe-wrapper">
-          <iframe id="modal-iframe" title="Pré-visualização interativa do projeto" loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rodapé -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="footer-dot" aria-hidden="true"></span>
-        <span>rafaelmm16 / Web-Development</span>
-        <span class="footer-sep">&middot;</span>
-        <span class="footer-note">Arquitetura estática modular para GitHub Pages</span>
-      </div>
-      <nav class="footer-nav" aria-label="Links do rodapé">
-        <a href="https://github.com/rafaelmm16/Web-Development" target="_blank" rel="noopener noreferrer">Código-Fonte</a>
-        <a href="https://github.com/rafaelmm16" target="_blank" rel="noopener noreferrer">GitHub (@rafaelmm16)</a>
-        <a href="#brand-link">Voltar ao topo ↑</a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- Scripts Modulares -->
-  <script src="./assets/js/projects-data.js" defer></script>
-  <script src="./assets/js/app.js" defer></script>
-</body>
+    <!-- Scripts Modulares -->
+    <script src="./assets/js/projects-data.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </body>
 </html>
