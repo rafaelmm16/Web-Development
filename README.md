@@ -10,6 +10,12 @@
   <strong><a href="https://rafaelmm16.github.io/Web-Development/">Acessar o Diretório Interativo no GitHub Pages &rarr;</a></strong>
 </p>
 
+<p align="center">
+  <a href="https://rafaelmm16.github.io/Web-Development/">
+    <img src="assets/preview.png" alt="Preview do Diretório Interativo Web-Development" width="100%">
+  </a>
+</p>
+
 ---
 
 ## Sobre o Repositório
@@ -33,6 +39,7 @@ Web-Development/
 ├── index.html                           # Portal principal do GitHub Pages
 ├── assets/                              # Arquitetura modular do portal
 │   ├── favicon.svg                      # Ícone vetorial do portal
+│   ├── preview.png                      # Prévia visual da página principal para o README
 │   ├── css/
 │   │   ├── variables.css                # Tokens de design e temas (Dark / Light)
 │   │   ├── layout.css                   # Grid, hero editorial, bento de métricas e estrutura
