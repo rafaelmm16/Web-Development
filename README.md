@@ -20,7 +20,7 @@ Catálogo prático de interfaces web, clones de produtos, páginas de conversão
 - **Design Editorial Dark / Light** com cabeçalho e barra de filtros translúcidos (`backdrop-filter`) e painel bento de métricas.
 - **Pré-visualização Interativa ao Vivo**: abra qualquer projeto em um modal dentro do próprio catálogo com alternância de viewport (**Desktop / Tablet / Mobile**).
 - **Navegação Rápida**: filtro por categorias com scroll horizontal, busca instantânea (atalho `/`), alternância **Grade / Lista** e botão de **Projeto aleatório**.
-- **Estrutura `kebab-case`**: URLs limpas compatíveis com abertura direta via `file://` e hospedagem estática no **GitHub Pages**.
+- **Estrutura `kebab-case`**: URLs limpas compatíveis com abertura direta via `file://` e hospedagem estática automatizada via **GitHub Actions / GitHub Pages**.
 
 ---
 
@@ -28,8 +28,11 @@ Catálogo prático de interfaces web, clones de produtos, páginas de conversão
 
 ```text
 Web-Development/
+├── .github/workflows/
+│   └── static.yml                       # Deploy automático no GitHub Pages
 ├── index.html                           # Portal principal do GitHub Pages
 ├── assets/                              # Arquitetura modular do portal
+│   ├── favicon.svg                      # Ícone vetorial do portal
 │   ├── css/
 │   │   ├── variables.css                # Tokens de design e temas (Dark / Light)
 │   │   ├── layout.css                   # Grid, hero editorial, bento de métricas e estrutura
@@ -92,72 +95,3 @@ Web-Development/
     ├── form-validation/                 # Validação em tempo real com indicador de força de senha
     ├── functional-js/                   # Runner interativo ES6+ (map, arrow, spread, IIFE)
     └── jquery/                          # Laboratório de seletores, encadeamento e slideshow com jQuery
-```
-
----
-
-## Catálogo de Projetos
-
-### 1. Sites & Aplicações (`sites/`)
-| Projeto | Demo Live | Diretório | Stack |
-| :--- | :--- | :--- | :--- |
-| **Fluxo — Kanban Board** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/kanban-board/index.html) | [`sites/kanban-board`](sites/kanban-board/) | HTML5, CSS3, Drag & Drop, JS |
-| **Spotify Web Player Clone** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/spotify-cover/index.html) | [`sites/spotify-cover`](sites/spotify-cover/) | Tailwind CSS, Web Audio API, JavaScript |
-| **Netflix UI Clone** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/netflix/index.html) | [`sites/netflix`](sites/netflix/) | HTML5, CSS3, JavaScript |
-| **YouTube Interface** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/youtube/index.html) | [`sites/youtube`](sites/youtube/) | HTML5, CSS Grid, JavaScript |
-| **Pinterest Masonry Feed** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/pinterest/index.html) | [`sites/pinterest`](sites/pinterest/) | HTML5, CSS Columns, JavaScript |
-| **Apple Product Page** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/apple-showcase/index.html) | [`sites/apple-showcase`](sites/apple-showcase/) | HTML5, CSS3, JavaScript |
-| **Conversor de Moedas** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/currency-converter/index.html) | [`sites/currency-converter`](sites/currency-converter/) | HTML5, CSS Modular, Fetch API |
-| **Léxico — Word Puzzle** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/word-game/index.html) | [`sites/word-game`](sites/word-game/) | HTML5, CSS3, JS Game Engine |
-| **CSS Night Flowers** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/sites/flowers/index.html) | [`sites/flowers`](sites/flowers/) | CSS3 Keyframes, JavaScript |
-
-### 2. Landing Pages (`landing-pages/`)
-| Projeto | Demo Live | Diretório | Stack |
-| :--- | :--- | :--- | :--- |
-| **NovaPay — Banco Digital** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/landing-pages/fintech-bank/index.html) | [`landing-pages/fintech-bank`](landing-pages/fintech-bank/) | HTML5, CSS3, Simulador JS |
-| **Aether AI Studio** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/landing-pages/ai-studio/index.html) | [`landing-pages/ai-studio`](landing-pages/ai-studio/) | HTML5, CSS3, Bento Grid, JavaScript |
-| **PulseCloud — SaaS Gradient** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/landing-pages/modern-gradient/index.html) | [`landing-pages/modern-gradient`](landing-pages/modern-gradient/) | Tailwind CSS, HTML5, JavaScript |
-| **Vértice Tech — Consultoria** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/landing-pages/corporate-tech/index.html) | [`landing-pages/corporate-tech`](landing-pages/corporate-tech/) | Tailwind CSS, JavaScript |
-
-### 3. Autenticação (`login-pages/`)
-| Projeto | Demo Live | Diretório | Stack |
-| :--- | :--- | :--- | :--- |
-| **Auth 05 — Magic Link & OTP** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/login-pages/magic-otp/index.html) | [`login-pages/magic-otp`](login-pages/magic-otp/) | HTML5, CSS3, Passwordless JS |
-| **Auth 01 — Modern Card** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/login-pages/modern-card/index.html) | [`login-pages/modern-card`](login-pages/modern-card/) | HTML5, CSS3, Grid |
-| **Auth 02 — Astronaut Theme** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/login-pages/astronaut-theme/index.html) | [`login-pages/astronaut-theme`](login-pages/astronaut-theme/) | HTML5, CSS3, SVG |
-| **Auth 03 — Forest Glass** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/login-pages/forest-glass/index.html) | [`login-pages/forest-glass`](login-pages/forest-glass/) | CSS Backdrop Filter, UI |
-| **Auth 04 — Dual Sliding Panel** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/login-pages/animated-toggle/index.html) | [`login-pages/animated-toggle`](login-pages/animated-toggle/) | HTML5, CSS3, JavaScript |
-
-### 4. Componentes UI (`components/`)
-| Projeto | Demo Live | Diretório | Stack |
-| :--- | :--- | :--- | :--- |
-| **Command Palette (Ctrl+K)** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/components/command-palette/index.html) | [`components/command-palette`](components/command-palette/) | HTML5, CSS3, Keyboard UX |
-| **3D Interactive Glass Card** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/components/glass-card-3d/index.html) | [`components/glass-card-3d`](components/glass-card-3d/) | CSS 3D, Glassmorphism, Pointer API |
-| **Theme Switcher & Skeleton Loader** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/components/dark-light-loading/index.html) | [`components/dark-light-loading`](components/dark-light-loading/) | CSS Variables, Keyframes, JS |
-| **Ring Spinner Loader** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/components/modern-loading/index.html) | [`components/modern-loading`](components/modern-loading/) | CSS3 Conic Gradient, JavaScript |
-| **3D Isometric Stairs** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/components/stairs/index.html) | [`components/stairs`](components/stairs/) | CSS 3D Transforms |
-
-### 5. JavaScript & Estudos (`javascript/`)
-| Projeto | Demo Live | Diretório | Stack |
-| :--- | :--- | :--- | :--- |
-| **RegEx Lab — Live Tester** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/regex-tester/index.html) | [`javascript/regex-tester`](javascript/regex-tester/) | Vanilla JS, RegExp Engine |
-| **Bootstrap 5 — Galeria & Carrossel** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/bootstrap/index.html) | [`javascript/bootstrap`](javascript/bootstrap/) | Bootstrap 5, HTML5 |
-| **Form Validator Engine** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/form-validation/index.html) | [`javascript/form-validation`](javascript/form-validation/) | JavaScript Vanilla, DOM |
-| **JS Funcional (Runner)** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/functional-js/index.html) | [`javascript/functional-js`](javascript/functional-js/) | ES6+, Array.map, Closures |
-| **POO & Closures** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/algorithms/index.html) | [`javascript/algorithms`](javascript/algorithms/) | Classes ES6, Higher-Order JS |
-| **jQuery DOM Lab** | [Abrir Demo](https://rafaelmm16.github.io/Web-Development/javascript/jquery/index.html) | [`javascript/jquery`](javascript/jquery/) | jQuery, DOM Events |
-
----
-
-## Como Executar Localmente
-
-1. Clone o repositório:
-```bash
-git clone https://github.com/rafaelmm16/Web-Development.git
-cd Web-Development
-```
-
-2. Abra o arquivo `index.html` diretamente no navegador ou sirva a pasta raiz com qualquer servidor estático:
-```bash
-npx serve .
-```
